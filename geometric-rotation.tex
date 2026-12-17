@@ -1,0 +1,181 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A geometric model for galaxy rotation curves},pdfauthor={J. R. Landers}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries #1}\par\nobreak}
+\newcommand{\vb}{v_{\rm b}}
+\newcommand{\rc}{r_{\rm c}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\med}{\operatorname{median}}
+\newcommand{\vex}{v_{\rm extra}}
+\newcommand{\gb}{g_{\rm b}}
+\newcommand{\kms}{\mathrm{km\,s^{-1}}}
+\newcommand{\Ms}{M_{\odot}}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A geometric model for galaxy rotation curves\par}
+\vspace{6pt}
+{\large J. R. Landers}\par
+17 December 2026
+\end{center}
+
+\textbf{Abstract.} Stars in the outer parts of many disk galaxies orbit at nearly constant speed. Can the geometry of a tensor explain both the flatness of a rotation curve and its height? A logarithmic potential built from a finite set of moving line segments readily gives flat curves. We prove that a broad class of such constructions predicts the same limiting speed for every galaxy if the coupling is universal. We then relate the coupling to the mass of each galaxy through a matching condition and test the resulting model on 149 galaxies. Its typical speed error is $9.5\%$, comparable to an empirical benchmark. The largest bias in the five radial bins we examined occurs near the transition to flat rotation.
+
+\head{1 \quad What does a flat rotation curve require?}
+Let $r$ be the orbital radius in the midplane of an axisymmetric galaxy. For a circular orbit, the inward acceleration is $v^2/r=\dd\Phi/\dd r$, where $\Phi$ is the gravitational potential per unit mass. If the speed is constant at $v_0$ over some interval, then
+\[
+ \Phi(r)-\Phi(r_0)=\int_{r_0}^r\frac{v_0^2}{t}\,\dd t
+ =v_0^2\ln(r/r_0).
+\]
+This logarithm suggests a simple experiment. In arithmetic tensor geometry (ATG), two tensor factors can share an index with $d$ possible values through the diagonal tensor $D_d=\sum_{j=1}^d e_j\otimes e_j$, where $e_j$ are standard basis vectors. ATG calls this a \emph{wire}. Its cost is the distance between the factors in an auxiliary plane times $\log_2 d$. Independent wires have additive costs [1].
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[thick] (0,0.5)--(2.5,0.5);
+\fill (0,0.5) circle(1.9pt) (2.5,0.5) circle(1.9pt);
+\node at (1.25,0.81) {$x$};
+
+\draw[dashed] (4.45,0)--(6.95,0) node[midway,below] {$x$} --(6.95,1) node[midway,right] {$1$};
+\draw[thick] (4.45,0)--(6.95,1) node[midway,above,sloped] {$\sqrt{1+x^2}$};
+\fill (4.45,0) circle(1.9pt) (6.95,1) circle(1.9pt);
+\node at (8.15,.5) {$+$};
+\draw[thick] (9.25,0)--(9.25,1) node[midway,right] {$1$};
+\fill (9.25,0) circle(1.9pt) (9.25,1) circle(1.9pt);
+\end{tikzpicture}\par
+{\small A binary wire costs its length. On the right, a vertical offset and a second wire\\
+change the cost to $\sqrt{1+x^2}+1$, where $x$ is a dimensionless radius.}
+\end{center}
+Let $H(r)>0$ be their total cost. We postulate an extra potential in addition to the Newtonian potential $\Phi_{\rm b}$ of the observed stars and gas. For a fixed reference cost $H_*>0$ and a coefficient $K>0$ with units of speed squared, set
+\begin{equation}
+ \Phi=\Phi_{\rm b}+K\ln(H/H_*),\qquad
+ v^2=\vb^2+K\frac{rH'}{H},\qquad \vb^2=r\Phi_{\rm b}'.
+\end{equation}
+The physical hypothesis is the coupling in (1). ATG supplies the cost rule alone. No arithmetic property of the tensor entries enters this calculation.
+
+Only the \emph{fractional growth} of the cost matters. For example, $H=C(M)r$ gives $rH'/H=1$ for any positive mass-dependent coefficient $C(M)$. A hundred identical wires and a single wire therefore predict the same extra squared speed. How much of this conclusion survives when the wires move differently?
+
+\newpage
+\head{2 \quad A constraint on the limiting speed}
+\textbf{Proposition.} Suppose each of finitely many wires has displacement $u_i r+b_i$ in the auxiliary plane, with fixed vectors $u_i,b_i$ for a given galaxy. Write $w_i=\log_2 d_i>0$ and suppose at least one $u_i\ne0$. Then
+\begin{equation}
+ H(r)=\sum_i w_i\|u_i r+b_i\|,\qquad
+ \frac{rH'}{H}=1-\frac{B}{Ar}+O(r^{-2}),
+\end{equation}
+where $A=\sum_i w_i\|u_i\|>0$ and $B$ is the constant term in the expansion of $H$.
+
+\textit{Proof.} For a moving wire put $\hat u_i=u_i/\|u_i\|$. Expanding its length and evaluating the derivative directly gives
+\[
+ \begin{aligned}
+ L_i&=\sqrt{r^2\|u_i\|^2+2r\,u_i\cdot b_i+\|b_i\|^2}
+      =r\|u_i\|+\hat u_i\cdot b_i+O(r^{-1}),\\
+ L_i'&=\frac{r\|u_i\|^2+u_i\cdot b_i}{L_i}=\|u_i\|+O(r^{-2}).
+ \end{aligned}
+\]
+A stationary wire has length $\|b_i\|$. Hence $B=\sum_{u_i\ne0}w_i\hat u_i\cdot b_i+
+\sum_{u_i=0}w_i\|b_i\|$. Dividing $rH'=Ar+O(r^{-1})$ by $H=Ar+B+O(r^{-1})$ proves (2). \hfill$\square$
+
+Outside a compact baryonic source of total mass $M$, $\vb^2=GM/r+o(r^{-1})$, where $G$ is Newton's constant. Substitution yields
+\begin{equation}
+ v^2=K+\frac{GM-KB/A}{r}+o(r^{-1}).
+\end{equation}
+Thus a universal $K$ implies a universal limiting speed $\sqrt K$, even if the wire count and placements differ between galaxies. This conclusion is specific to the finite, affine class in (2).
+
+\head{3 \quad Choosing a mass scale}
+Flatness by itself leaves the $1/r$ term in (3) unconstrained. We impose the stronger condition that this term cancel. For $B>0$ this requires $K=GM/(B/A)$. The ratio $B/A$ has units of length. We identify it with the radius $\rc$ where the acceleration of a point mass $M$ reaches a fixed value $a_0$. These two assumptions give
+\begin{equation}
+ \frac{B}{A}=\rc=\sqrt{\frac{GM}{a_0}},\qquad
+ K=\frac{GM}{\rc}=\sqrt{GMa_0},\qquad
+ \boxed{v_\infty^4=GMa_0}.
+\end{equation}
+Equation (4) recovers the fourth-power form of the baryonic Tully--Fisher relation [2]. The choice of $\rc$ supplies its mass dependence. In particular, the same cancellation with the observed half-light radius $R_{\rm e}$ would instead give $v_\infty^2=GM/R_{\rm e}$. We compare these choices on page 4.
+
+\textbf{A numerical example.} Take $M=10^{10}\Ms$ and $a_0=1.2\times10^{-10}\,\mathrm{m\,s^{-2}}$. With $G=4.301\times10^{-6}\,\mathrm{kpc}\,(\kms)^2/\Ms$ and $a_0\simeq3703\,(\kms)^2/\mathrm{kpc}$, we obtain
+\[
+ \rc=\sqrt{\frac{43010}{3703}}\,\mathrm{kpc}\simeq3.41\,\mathrm{kpc},\qquad
+ v_\infty=(43010\times3703)^{1/4}\,\kms\simeq112\,\kms.
+\]
+A galaxy with sixteen times this mass has twice the predicted limiting speed and four times the transition radius.
+\newpage
+\head{4 \quad Two wires and an equivalent dark halo}
+Write $x=r/\rc$ and $s=\sqrt{1+x^2}$. A binary wire of displacement $(x,1)$ has length $s$. Adding an independent binary wire of constant length $c$ gives $H=s+c$. Since $s=x+O(1/x)$ at large $x$, we have $B/A=c\rc$. Equation (4) selects $c=1$ in this family. Differentiating the logarithm in (1) gives
+\[
+ \frac{rH'}{H}=\frac{x^2}{s(s+c)}
+ =\begin{cases}
+ x^2/(1+x^2), & c=0\quad\text{(one wire)},\\
+ (s^2-1)/[s(s+1)]=1-1/s, & c=1\quad\text{(two wires)}.
+ \end{cases}
+\]
+The predicted circular speed for the two-wire geometry is therefore
+\begin{equation}
+ \boxed{\displaystyle v^2(r)=\vb^2(r)+\sqrt{GMa_0}
+ \left(1-\frac{1}{\sqrt{1+(r/\rc)^2}}\right).}
+\end{equation}
+At small radii the extra squared speed is $Kx^2/2+O(Kx^4)$. At $r=\rc$, the two wires contribute $0.293K$, compared with $0.5K$ for one wire. For a point source $\vb^2=K/x$, so $v^2/K=1+1/(2x^3)+O(x^{-5})$ at large $x$. For an extended disk we use its measured baryonic mass distribution throughout.
+
+\textbf{What mass distribution would give the same curve?} A spherical Newtonian halo with enclosed mass $M_{\rm h}(<r)$ contributes $GM_{\rm h}(<r)/r$ to $v^2$. Equating this to the extra term in (5) and using $s^2=1+x^2$ gives
+\begin{align}
+ M_{\rm h}(<r)&=\frac{Kr}{G}(1-s^{-1}),\\
+ \rho_{\rm h}(r)&=\frac{1}{4\pi r^2}\frac{\dd M_{\rm h}}{\dd r}
+ =\frac{K}{4\pi G r^2}\left(1-\frac1s+\frac{x^2}{s^3}\right)
+ =\frac{K}{4\pi G r^2}(1-s^{-3}).
+\end{align}
+Since $(1+x^2)^{-3/2}=1-3x^2/2+O(x^4)$, the central density is finite, $\rho_{\rm h}(0)=3K/(8\pi G\rc^2)$. Far out, the density falls as $r^{-2}$, so an indefinitely extended halo has infinite mass. Rotation speeds alone cannot distinguish (5) from this halo over the measured range.
+
+\head{5 \quad From observations to predictions}
+We use SPARC [3], with $a_0=1.2\times10^{-10}\,\mathrm{m\,s^{-2}}$ from the empirical radial acceleration relation (RAR) [4]. The catalog provides gas, disk and bulge velocity contributions. With $S(u)=u|u|$ to preserve their signs, we use
+\[
+ \vb^2=S(v_{\rm gas})+0.5S(v_{\rm disk})+0.7S(v_{\rm bulge}),\qquad
+ \frac{M}{\Ms}=0.5\frac{L_{3.6}}{L_{\odot,3.6}}+1.33\frac{M_{\rm HI}}{\Ms}.
+\]
+Here $L_{3.6}$ is total luminosity at $3.6\,\mu{\rm m}$ and $M_{\rm HI}$ is neutral atomic hydrogen mass. The total mass estimate uses one stellar mass-to-light ratio for all light and includes helium through the factor 1.33.
+
+We keep galaxies with quality flag 1 or 2 and inclination at least $30^\circ$. We require $r,v_{\rm obs},\vb^2>0$ and quoted speed errors no larger than $10\%$. This leaves 2,700 measurements in 149 galaxies. The outer sample ($x\ge3$) contains 811 measurements in 120 galaxies. We fit no galaxy individually.  Catalog distances and inclinations remain fixed.
+\newpage
+\head{6 \quad What the rotation curves show}
+With $\gb=\vb^2/r$, the benchmark is
+\[
+ v_{\rm RAR}^2=\frac{r\gb}{1-\exp(-\sqrt{\gb/a_0})}.
+\]
+For each galaxy with $n$ retained measurements, define $q_j=v_{{\rm pred},j}/v_{{\rm obs},j}$. We report the median across galaxies of each of two errors,
+\[
+ P=100\med_j|q_j-1|,\qquad
+ E=\sqrt{\frac1n\sum_{j=1}^n(\log_{10}q_j)^2}.
+\]
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{All radii}&\multicolumn{2}{c}{Outer radii}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Prediction & $P$ (\%) & $E$ (dex) & $P$ (\%) & $E$ (dex)\\
+\midrule
+Newtonian stars and gas &42.97&0.2586&52.28&0.3256\\
+One wire &11.40&0.0619&11.39&0.0521\\
+Two wires &9.46&0.0566&8.84&0.0423\\
+Empirical RAR &9.64&0.0519&10.23&0.0477\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Flat speeds.} For the 122 galaxies with catalogued flat speeds, a least-squares fit of $\log_{10}v_{\rm flat}$ on $\log_{10} M$ gives slope 0.263, close to the 0.25 in (4). The root mean square log-speed error is 0.067 dex for (4) and 0.128 dex for $v_\infty^2=GM/R_{\rm e}$. A universal speed (the geometric mean of the other galaxies in each trial) gives 0.231 dex. Observed flat speeds can differ from the infinite-radius limit.
+
+\textbf{How robust is the comparison?} Across full curves the two-wire model has slightly smaller typical percentage error, but the RAR does better on $E$, which gives large misses more weight. The two-wire model has smaller $E$ in 70 of 149 galaxies overall and 67 of 120 in the outer sample. Requiring three outer points reduces the latter to 50 of 98. A paired bootstrap over galaxies gives a 95\% interval of $[-0.0133,0.0029]$ dex for the difference of outer median $E$ values (two wires minus RAR). It includes zero. Neither score establishes a clear advantage.
+
+For example, let $p$ be the probability of a lower outer $E$ for two wires in a comparable galaxy. Independent wins with a uniform prior give $p\mid\mathrm{data}\sim\mathrm{Beta}(68,54)$, with a 95\% interval of $[0.469,0.644]$. This measures how often a model wins on one score. It cannot tell us the probability that the proposed gravity law is true.
+
+\textbf{A testable discrepancy.} At $0.5\le x<1$, two-wire speeds are typically $7.8\%$ too low. This is a useful target for an independent sample. We chose the second wire after examining one-wire residuals, and the RAR scale also comes from SPARC. Changing stellar mass-to-light ratios by $20\%$ can reverse the ranking. We did not test individually fitted dark halos.
+
+\medskip
+{\small
+\textbf{References}\par
+\setlength{\parskip}{1pt}
+{}[1] OpenAI (2026). \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\textit{Arithmetic tensor geometry}}, Section 1.1. Preprint.\\
+{}[2] F. Lelli et al. (2019). \href{https://arxiv.org/abs/1901.05966}{The baryonic Tully--Fisher relation for different velocity definitions}.\\
+{}[3] F. Lelli, S. S. McGaugh and J. M. Schombert (2016). \href{https://doi.org/10.5281/zenodo.16284118}{SPARC data}. \textit{AJ} \textbf{152}, 157.\\
+{}[4] S. S. McGaugh, F. Lelli and J. M. Schombert (2016). \href{https://arxiv.org/abs/1609.05917}{Radial acceleration relation in rotationally supported galaxies}. \textit{Phys. Rev. Lett.} \textbf{117}, 201101.
+}
+\end{document}

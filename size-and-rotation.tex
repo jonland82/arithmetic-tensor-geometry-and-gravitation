@@ -1,0 +1,178 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Does the size of a galaxy set the shape of its rotation curve?},pdfauthor={J. R. Landers}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries #1}\par\nobreak}
+\newcommand{\vb}{v_{\rm b}}
+\newcommand{\rc}{r_{\rm c}}
+\newcommand{\Reff}{R_{\rm e}}
+\newcommand{\med}{\operatorname{median}}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Does the size of a galaxy set the shape\\ of its rotation curve?\par}
+\vspace{6pt}
+{\large J. R. Landers}\par
+17 December 2026
+\end{center}
+
+\textbf{Abstract.} A model built from two line segments predicts a flat outer rotation curve whose height depends on a galaxy's baryonic mass. In an earlier test, it underestimated orbital speeds near the transition to flat rotation. We tie the offset of one segment to the observed half-light radius and leave the other segment fixed. A single coefficient, fitted across galaxies, sets the offset to $0.54$ times the half-light radius. In five-fold tests on 149 SPARC galaxies, the typical signed transition error changes from $-7.79\%$ to $-0.84\%$. The typical absolute transition error falls more modestly, from $12.71\%$ to $11.66\%$. Across all radii the size rule gives $9.31\%$ error, compared with $9.25\%$ for a smooth blend of two force laws. The reduction in systematic bias is clearer than the ranking by overall error.
+
+\head{1 \quad Two radii in one galaxy}
+Consider two galaxies with the same mass in stars and gas. One has half its light inside two kiloparsecs and the other has half inside six. A mass-based law gives them the same limiting orbital speed. Should the extra acceleration that supports that speed have the same radial profile in both?
+
+\textbf{From orbital speed to potential.} For a circular orbit of radius $r$ in the midplane, the inward acceleration has magnitude $v^2/r=d\Phi/dr$, where $\Phi$ is the gravitational potential per unit mass. If the speed stays at $v_0$ over an interval, integration from a reference radius $r_0$ in that interval gives
+\[
+ \Phi(r)-\Phi(r_0)=\int_{r_0}^r\frac{v_0^2}{t}\,dt=v_0^2\ln(r/r_0).
+\]
+Each doubling of radius gives the same rise in potential, $v_0^2\ln 2$. The choice of $r_0$ sets the zero of this difference. The force follows from the slope.
+
+\textbf{From wire length to orbital speed.} In arithmetic tensor geometry (ATG), a shared index with $d$ possible values between two tensor factors has cost equal to their separation in an auxiliary plane times $\log_2 d$ [2]. A binary wire therefore costs its length, and independent wires have additive costs. Let $H(r)>0$ be their total cost. Our earlier model [1] makes a physical assumption about this quantity:
+\[
+ \Phi=\Phi_{\rm b}+K\ln(H/H_*),\qquad
+ v^2=\vb^2+K\frac{d\ln H}{d\ln r},\qquad \vb^2=r\frac{d\Phi_{\rm b}}{dr}.
+\]
+Here $\Phi_{\rm b}$ is the Newtonian potential of the visible stars and gas, $K$ has units of speed squared, and $H_*$ is a constant reference cost. Differentiation shows why the geometry matters. If $H$ grows in proportion to $r$, its logarithmic slope is one and the wires add a constant $K$ to the squared speed. Doubling the number of identical wires doubles $H$ but leaves this slope unchanged. To change the shape of a rotation curve, we need to change how the wire lengths grow with radius.
+
+\head{2 \quad What sets the height of the flat part?}
+For a finite set of straight wires whose endpoint displacements have the form $u_i r+b_i$, with fixed vectors $u_i,b_i$ and at least one $u_i\ne0$, the earlier paper [1] found the large-radius behavior
+\[
+ H(r)=Ar+C+O(r^{-1}),\qquad
+ \frac{d\ln H}{d\ln r}=1-\frac{C/A}{r}+O(r^{-2}),\qquad A>0 .
+\]
+The moving wires supply the linear growth. A stationary wire adds a constant to the cost and so can affect the approach to the limiting speed. Outside a compact baryonic source of total mass $M$, the leading visible contribution is $\vb^2\simeq GM/r$. Combining the two gives
+\[
+ v^2=K+\frac{GM-KC/A}{r}+o(r^{-1}).
+\]
+Every geometry in this class would give the same limiting speed $\sqrt K$ if $K$ were universal. Flatness alone therefore leaves the observed differences in speed between galaxies unexplained.
+
+The earlier model imposed two conditions. First, the leading $1/r$ corrections from the visible matter and the wires cancel, so $K(C/A)=GM$. Second, the positive length $C/A$ equals the radius $\rc$ at which a point mass $M$ produces a fixed acceleration $a_0$. Together these choices give
+\begin{equation}
+ \rc=\sqrt{GM/a_0},\qquad K=\frac{GM}{\rc}=\sqrt{GMa_0},\qquad v_\infty^4=GMa_0 .
+\end{equation}
+This is the fourth-power mass dependence of the baryonic Tully--Fisher relation. A sixteenfold increase in baryonic mass doubles the predicted outer speed. The acceleration scale and the cancellation are physical inputs to the model.
+
+\textbf{Which length can depend on the light?} Write $x=r/\rc$. Take one binary wire with displacement $(x,h)$ and a second of unit length. In the original construction $h=1$. We keep the second wire fixed and allow $h$ to depend on the observed light distribution.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[thick] (0,0)--(3,1);
+\draw[dashed] (0,0)--(3,0) node[midway,below] {$x$} --(3,1) node[midway,right] {$h$};
+\node[above,sloped] at (1.4,.65) {$\sqrt{x^2+h^2}$};
+\fill (0,0) circle(1.8pt) (3,1) circle(1.8pt);
+\node at (3.95,.5) {$+$};
+\draw[thick] (4.9,0)--(4.9,1) node[midway,right] {$1$};
+\fill (4.9,0) circle(1.8pt) (4.9,1) circle(1.8pt);
+\end{tikzpicture}\par
+{\small The two segments lie in an auxiliary plane. Only the offset $h$ changes.}
+\end{center}
+Their total cost is $H=1+\sqrt{x^2+h^2}$. At large $r$, this is $r/\rc+1+O(\rc/r)$ for every fixed $h$. Hence $A=1/\rc$ and $C=1$. The ratio $C/A=\rc$ used in (1) survives a change in the vertical offset. This leaves a geometric freedom precisely where the earlier model had its largest bias: the rise toward the flat part of the curve.
+
+\head{3 \quad Changing the rise while preserving the outer speed}
+Let $\Reff$ enclose half the galaxy's light at $3.6\,\mu{\rm m}$. We propose one common dimensionless coefficient $\alpha>0$ and set
+\begin{equation}
+ h=\alpha\frac{\Reff}{\rc},\qquad s=\sqrt{x^2+h^2},\qquad
+ \boxed{\displaystyle v^2(r)=\vb^2(r)+K\frac{x^2}{s(s+1)}.}
+\end{equation}
+The last expression follows from $v^2=r\,d\Phi/dr$ and $x\,d\ln(1+s)/dx=x^2/[s(s+1)]$. Here $\vb$ is the Newtonian contribution from the observed stars and gas. Setting $h=1$ recovers the original model.
+
+\textbf{What does the offset control?} At fixed mass and $x$, a smaller half-light radius gives a smaller $h$. The denominator in (2) then decreases, so the extra acceleration is larger. For example, at $x=1$ the extra squared speed is $0.293K$ for $h=1$ and $0.422K$ for $h=1/2$. The change in the total speed also depends on the local baryonic contribution.
+
+At fixed $h>0$, the small- and large-radius limits are
+\[
+ \frac{v^2-\vb^2}{K}
+ =\begin{cases}
+ x^2/[h(h+1)]+O(x^4),&x\to0,\\[2pt]
+ 1-x^{-1}+(1-h^2)x^{-2}+O(x^{-3}),&x\to\infty .
+ \end{cases}
+\]
+The offset changes the central rise. The stationary wire fixes the coefficient of $1/x$ at large radius. For a compact baryonic source, the leading term of $\vb^2$ is $GM/r=K/x$, so these two terms still cancel and $v_\infty^4=GMa_0$. The mass sets the limiting speed while the light radius can change the approach to it.
+
+\head{4 \quad How the coefficient is measured}
+We use the SPARC mass models [3] and $a_0=1.2\times10^{-10}\,{\rm m\,s^{-2}}$ [4]. Let $S(u)=u|u|$ preserve the sign of the tabulated gas, disk and bulge contributions. As in [1],
+\[
+ \vb^2=S(v_{\rm gas})+0.5S(v_{\rm disk})+0.7S(v_{\rm bulge}),\qquad
+ \frac{M}{M_\odot}=0.5\frac{L_{3.6}}{L_{\odot,3.6}}+1.33\frac{M_{\rm HI}}{M_\odot}.
+\]
+Distances and inclinations are fixed at their catalog values. We require quality flag 1 or 2, inclination at least $30^\circ$, positive $r,v_{\rm obs},\vb^2$, and a quoted speed error at most $10\%$. This gives 2,700 radii in 149 galaxies. The transition region $0.5\le x<1$ contains 461 radii in 105 galaxies. It is the interval identified in [1].
+
+For each radius write $q=v_{\rm pred}/v_{\rm obs}$. We shuffle galaxies into five groups. In each trial we use four groups to choose $\alpha$ so that the median of the galaxies' median transition values of $q$ equals one. We then predict every retained radius in the fifth group. Each galaxy appears once in the test predictions. The five training coefficients range from $0.494$ to $0.633$. Using all galaxies for calibration gives $\alpha=0.5395$, the value available for a future sample. All scores below for fitted models use predictions made with their galaxy held out.
+
+\head{5 \quad Does the change help where speeds were too low?}
+For each galaxy and radial interval, we compute the signed error $100\med_j(q_j-1)$ and the absolute error $100\med_j|q_j-1|$ over its measurements $j$. We then take the median across galaxies, calling the two scores $B$ and $P$. A galaxy with many measurements carries the same weight as one with only a few. The outer interval $x\ge3$ contains 811 measurements in 120 galaxies.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & All radii & \multicolumn{2}{c}{Transition} & Outer radii\\
+\cmidrule(lr){2-2}\cmidrule(lr){3-4}\cmidrule(l){5-5}
+Prediction & $P$ (\%) & $B$ (\%) & $P$ (\%) & $P$ (\%)\\
+\midrule
+Original two wires ($h=1$) & 9.46 & $-7.79$ & 12.71 & 8.84\\
+Shorter common offset & 10.07 & $-0.21$ & 11.47 & 9.71\\
+Offset proportional to $\Reff/\rc$ & 9.31 & $-0.84$ & 11.66 & 8.96\\
+Empirical RAR & 9.64 & $-0.47$ & 10.55 & 10.22\\
+Smooth inner and outer blend & 9.25 & $-0.60$ & 10.52 & 9.53\\
+\bottomrule
+\end{tabular}\par
+{\small Negative $B$ means the predicted speeds are low.}
+\end{center}
+\textbf{Could we just shorten every wire offset?} Fitting one common $h$ by the same transition criterion gives $h=0.591$ on the full sample. With the fitted $h$ held fixed across each test group, it removes almost all the transition bias. Its outer error rises to $9.71\%$ and its full-curve error to $10.07\%$. Tying the offset to the measured size retains most of the reduction in signed bias with a smaller cost at large radii. This comparison locates the evidence for using size: the transition bias by itself gives little reason to prefer either adjustment.
+
+\textbf{What happens to individual galaxies?} The size rule reduces the magnitude of the median signed transition error in 63 of the 105 galaxies. After the change, a typical galaxy still has an $11.66\%$ absolute transition error. Opposite errors can cancel in a signed score. They also depend on how the sample is weighted: pooling all 461 transition measurements gives a signed median of $-3.56\%$ for the size rule, compared with $-0.84\%$ when galaxies carry equal weight.
+
+\textbf{Where does the size rule gain most?} Split the 105 transition galaxies into three equal groups in order of $\Reff/\rc$. The middle group has the largest original underestimate.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Group (35 galaxies each) & Median $\Reff/\rc$ & Original $B$ (\%) & Size-rule $B$ (\%)\\
+\midrule
+Most compact & 0.40 & $-6.26$ & $+0.18$\\
+Middle & 0.76 & $-11.30$ & $-0.87$\\
+Most extended & 1.49 & $-4.87$ & $-0.84$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The direction of the original discrepancy is shared by all three groups. Its magnitude does not grow steadily with compactness. The fitted size law is a candidate predictor, and this subdivision supplies a check that can be repeated in another catalog.
+
+\head{6 \quad One geometric profile or two force laws?}
+The empirical radial acceleration relation (RAR) [4] gives
+\[
+ v_{\rm in}^2=\frac{\vb^2}{1-\exp(-\sqrt{g_{\rm b}/a_0})},\qquad g_{\rm b}=\vb^2/r .
+\]
+Setting $h=1$ in (2) gives the outer two-wire law
+\[
+ v_{\rm out}^2=\vb^2+\sqrt{GMa_0}\left(1-\frac{1}{\sqrt{1+x^2}}\right),
+ \qquad x=r/\rc .
+\]
+A smooth blend of their accelerations is
+\begin{equation}
+ v_{\rm blend}^2=\frac{t^n v_{\rm in}^2+x^n v_{\rm out}^2}{t^n+x^n}.
+\end{equation}
+At $r=t\rc$ the two contributions receive equal weight. On the four training folds in each trial, we choose $t$ and $n$ by minimizing squared log-speed errors, giving each galaxy equal total weight. The search ranges are $0.25\le t\le8$ and $0.5\le n\le12$. The fitted crossover varies from $2.59\rc$ to $5.58\rc$, and one fit reaches the upper bound on $n$. The blend gives the smallest overall $P$ among the models tested. Its advantage over (2) is $0.06$ percentage points, while (2) gives the smaller outer error.
+
+\textbf{How precise is the ranking?} Resampling whole galaxies in pairs of model predictions gives a 95\% bootstrap interval of $[-0.93,1.24]$ percentage points for the difference in overall $P$ (size rule minus blend). For the change in transition $B$ from the original model to the size rule, the interval is $[5.07,9.46]$ points. These are percentile intervals from 10,000 resamples of the saved test predictions. They condition on the original fits and fold assignment. The transition was identified and alternative profiles were explored in SPARC, so this is an internal comparison. Uncertainty in stellar masses, distances and inclinations is additional.
+
+\textbf{A physical limitation.} ATG gives the sum of the two wire lengths. The logarithmic coupling, the mass scale in (1) and the relation of $h$ to the galaxy's light are physical inputs. Equation (2) predicts circular speeds in the disk plane. A prediction for light bending requires a further law for the spacetime metric.
+
+\textbf{An independent test.} Fix $\alpha=0.54$ before examining velocities in a new sample. From its photometry and gas measurements, compute $M$, $\Reff$, $\vb$ and then (2). Compare the signed and absolute errors against $h=1$ in the same transition and outer intervals. The specific prediction is a smaller systematic underestimate near $\rc$ with little change in the outer error. A reduction in the signed bias alone would also be compatible with a common shorter offset.
+
+{\small
+\raggedright\textbf{Data and calculation.} In the companion \texttt{experiments} directory, run \texttt{wire\_offset.py} followed by \texttt{inner\_outer.py} to reproduce the predictions in the first table. The fold assignment uses NumPy seed 20261217. The bootstrap uses seed 28.\par
+\textbf{References}\par
+\setlength{\parskip}{1pt}
+{}[1] J. R. Landers (2026). \textit{A geometric model for galaxy rotation curves}. Companion manuscript.\\
+{}[2] OpenAI (2026). \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\textit{Arithmetic tensor geometry}}, Section 1.1. Preprint.\\
+{}[3] F. Lelli, S. S. McGaugh and J. M. Schombert (2016). \href{https://doi.org/10.3847/0004-6256/152/6/157}{SPARC: Mass models for 175 disk galaxies}. \textit{AJ} \textbf{152}, 157. \href{https://doi.org/10.5281/zenodo.16284118}{Data archive}.\\
+{}[4] S. S. McGaugh, F. Lelli and J. M. Schombert (2016). \href{https://arxiv.org/abs/1609.05917}{Radial acceleration relation in rotationally supported galaxies}. \textit{Phys. Rev. Lett.} \textbf{117}, 201101.
+}
+\end{document}
+
+
+
+

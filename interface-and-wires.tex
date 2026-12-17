@@ -1,0 +1,197 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A tensioned interface behind the two-wire rotation law},pdfauthor={J. R. Landers}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries #1}\par\nobreak}
+\newcommand{\vb}{v_{\rm b}}
+\newcommand{\rc}{r_{\rm c}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\med}{\operatorname{median}}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A tensioned interface behind the\\ two-wire rotation law\par}
+\vspace{6pt}
+{\large J. R. Landers}\par
+17 December 2026
+\end{center}
+
+\textbf{Abstract.} Can the logarithmic potential in a geometric model of galaxy rotation arise from a familiar energy principle? We consider matter loading a two-dimensional interface with uniform tension. In the small-slope approximation, minimizing the surface energy gives a Poisson equation in the plane. A Kuzmin surface load then produces exactly the logarithm of a diagonal length plus a fixed length, the potential of the original two-wire model. We give the positive load distribution that realizes its unequal-length extension. The construction supplies an equilibrium mechanism for the potential's shape. A constant tension and coupling, however, predict a squared limiting speed proportional to mass, while the galaxy model requires its square root. A size-based load tested on 149 SPARC galaxies gives $10.29\%$ typical absolute speed error, compared with $9.46\%$ for the original geometry. We derive the linear bulk-flow and surface boundary equations, whose stationary limit gives the same profile. Its normalization and coupling to physical spacetime remain open.
+
+\head{1 \quad Why look for an interface?}
+A star on a circular orbit of radius $r$ satisfies $v^2=r\,\dd\Phi/\dd r$, where $\Phi$ is potential energy per unit mass. A constant speed $v_0$ therefore requires a logarithmic potential over the interval in question,
+\[
+ \Phi(r)-\Phi(r_0)=v_0^2\ln(r/r_0).
+\]
+Our earlier model [1] builds such a potential from lengths in an auxiliary plane. In arithmetic tensor geometry (ATG), an index with $d$ possible values shared between two tensor factors costs their separation times $\log_2 d$. Independent indices have additive costs [2]. For binary indices, the total cost of a moving diagonal wire and a fixed wire can be written
+\begin{equation}
+ H=\sqrt{1+x^2}+1,\qquad
+ \Phi=\Phi_{\rm b}+K\ln(H/H_*),\qquad x=r/\rc .
+\end{equation}
+Here $\Phi_{\rm b}$ is the Newtonian potential of the visible stars and gas, and $H_*$ fixes the reference cost. Differentiating gives
+\begin{equation}
+ v^2=\vb^2+K\left(1-\frac{1}{\sqrt{1+x^2}}\right),\qquad
+ \vb^2=r\frac{\dd\Phi_{\rm b}}{\dd r}.
+\end{equation}
+The extra squared speed approaches $K$ far out.
+
+ATG supplies the length cost. The coupling to gravity in (1) is a physical hypothesis. A deformation of a fluid interface increases its area and energy. Matter coupled to it can experience a horizontal force. Which load produces (1)?
+
+\head{2 \quad An energy law for the medium}
+Let $u(\mathbf{x})$ be the displacement of an interface above a two-dimensional reference plane. Its effective tension is $T>0$, with units of energy per area. Ordinary surface tension contributes energy proportional to area [3]. For $|\nabla u|\ll1$, subtracting the flat area gives the leading energy density $T|\nabla u|^2/2$.
+
+Let a prescribed surface mass density $\Sigma(\mathbf{x})$ couple to the displacement through potential energy per unit mass $\beta u$, where $\beta>0$ has units of acceleration. On a finite domain $D$ with prescribed boundary displacement, the static energy is
+\begin{equation}
+ E[u]=\int_D\left[\frac{T}{2}|\nabla u|^2+\beta\Sigma u\right]\dd^2x .
+\end{equation}
+The sign convention makes a positive load depress the interface below a fixed outer edge. Varying $u$ with zero boundary variation gives
+\[
+ \delta E=\int_D(-T\nabla^2u+\beta\Sigma)\,\delta u\,\dd^2x,
+ \qquad T\nabla^2u=\beta\Sigma .
+\]
+Define $\Phi_{\rm s}=\beta u$ as the additional potential felt by a test body. This coupling is an assumption. An axisymmetric surface obeys
+\[
+ T\frac{\dd}{\dd r}(r u')=\beta r\Sigma(r).
+\]
+Regularity at the center removes the integration constant. With projected enclosed mass $M_2(<r)=2\pi\int_0^r R\Sigma(R)\,\dd R$, we obtain
+\begin{equation}
+ \boxed{\displaystyle
+ r\Phi_{\rm s}'(r)=\frac{\beta^2}{2\pi T}M_2(<r),\qquad
+ v^2=\vb^2+r\Phi_{\rm s}' .}
+\end{equation}
+This is the interface analogue of the flux argument. The response spreads around a circle of circumference $2\pi r$. Outside a finite load, $\Phi_{\rm s}'$ approaches a constant times $1/r$, so the additional circular speed approaches a constant.
+
+A nonzero load on an infinite unscreened plane gives logarithmically divergent displacement and energy. A distant boundary or a change in the medium must limit this idealization. Changing a circular boundary's height adds a constant to $u$ without changing the radial force.
+
+\head{3 \quad The load that gives two wires}
+Choose the classical Kuzmin disk profile [4],
+\begin{equation}
+ \Sigma(r)=\frac{Ma}{2\pi(r^2+a^2)^{3/2}},\qquad
+ M_2(<r)=M\left(1-\frac{a}{\sqrt{r^2+a^2}}\right),
+\end{equation}
+where $a>0$ is a length and the total mass is $M$. It is finite at the center and falls as $r^{-3}$. Its enclosed mass follows by direct integration of $r(r^2+a^2)^{-3/2}$. Put $A=\beta^2M/(2\pi T)$. Equation (4) becomes
+\[
+ r\Phi_{\rm s}'=A\left(1-\frac{a}{\sqrt{r^2+a^2}}\right).
+\]
+The identity
+\[
+ \frac{\dd}{\dd r}\ln\!\left(\sqrt{r^2+a^2}+a\right)
+ =\frac1r\left(1-\frac{a}{\sqrt{r^2+a^2}}\right)
+\]
+then gives the potential,
+\begin{equation}
+ \boxed{\displaystyle
+ \Phi_{\rm s}=A\ln\!\left(\frac{\sqrt{r^2+a^2}+a}{L_*}\right)+C_0 .}
+\end{equation}
+Here $L_*>0$ and $C_0$ specify the potential zero. The logarithm contains the sum of a diagonal length and a fixed length. Setting $a=\rc$ and $A=K$ reproduces (1), up to an additive constant. The equality is exact within the linear, small-slope interface model.
+
+
+The chosen load identifies a familiar equilibrium problem with the same solution. Its density must still be compared with observed galaxies.
+
+\textbf{What if the two lengths differ?} The size-dependent model [5] uses a moving-wire offset $a=\alpha R_{\rm e}$ and a fixed wire of length $b=\rc$. Its potential is $A\ln[(s+b)/L_*]$, where $s=\sqrt{r^2+a^2}$. Inverting (4) gives
+\begin{equation}
+ \frac{M_2(<r)}{M}=\frac{r^2}{s(s+b)},\qquad
+ \frac{\Sigma(r)}{M}=\frac{b s^2+2a^2s+b a^2}{2\pi s^3(s+b)^2}.
+\end{equation}
+Every term in the density is positive for $a,b>0$, and the enclosed fraction tends to one. For $b=a$ it reduces to (5). Thus the unequal-length potential also admits a positive load realization. This calculation works backward from the desired force. Establishing a mechanism requires that the loading arise from independently measured matter and the medium's response.
+
+\head{4 \quad What fixes the speed and the size?}
+The galaxy model [1] adopts
+\[
+ \rc=\sqrt{GM/a_0},\qquad K=\sqrt{GMa_0},\qquad v_\infty^4=GMa_0 .
+\]
+It sets the mass dependence by canceling the leading $1/r$ terms of the baryonic and wire contributions and choosing a radius at fixed acceleration $a_0$. In the interface, a universal $\beta$ and $T$ instead give $v_\infty^2=A\propto M$. Matching $A=K$ requires
+\begin{equation}
+ \frac{T}{\beta^2}=\frac{\sqrt M}{2\pi\sqrt{Ga_0}} .
+\end{equation}
+An interface therefore supplies the profile while leaving a specific constitutive problem. Its effective tension or coupling must change with the source mass in the combination (8). A dependence on the global mass is an imposed condition here. A physical medium would need equations that produce it and specify what happens when two galaxies interact.
+
+\textbf{A test using observed size.} For the Kuzmin profile, half the projected mass lies inside $R_{1/2}=\sqrt3\,a$. We assign $a=R_{\rm e}/\sqrt3$, where $R_{\rm e}$ is the catalog half-light radius, and retain the galaxy normalization $A=K$. This identifies the load's half-mass radius with the stellar half-light radius, including for galaxies whose gas is more extended. It tests one shape assumption with the required amplitude supplied.
+
+We use the SPARC contributions [6], with $S(w)=w|w|$ to preserve their signs,
+\[
+ \vb^2=S(v_{\rm gas})+0.5S(v_{\rm disk})+0.7S(v_{\rm bulge}),\qquad
+ \frac{M}{M_\odot}=0.5\frac{L_{3.6}}{L_{\odot,3.6}}+1.33\frac{M_{\rm HI}}{M_\odot}.
+\]
+We fix $a_0=1.2\times10^{-10}\,{\rm m\,s^{-2}}$, catalog distances and inclinations. Quality flag 1 or 2, inclination at least $30^\circ$, positive $r,v_{\rm obs},\vb^2$, and quoted speed error at most $10\%$ leave 2,700 radii in 149 galaxies. We fit no orbital speeds.
+
+For $q_j=v_{{\rm pred},j}/v_{{\rm obs},j}$, define a galaxy's signed and absolute scores as $100\med_j(q_j-1)$ and $100\med_j|q_j-1|$. The table reports the median across galaxies, called $B$ and $P$. The transition $0.5\le r/\rc<1$ contains 461 measurements in 105 galaxies. The outer region $r/\rc\ge3$ contains 811 measurements in 120 galaxies.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & All radii & \multicolumn{2}{c}{Transition} & Outer radii\\
+\cmidrule(lr){2-2}\cmidrule(lr){3-4}\cmidrule(l){5-5}
+Load scale & $P$ (\%) & $B$ (\%) & $P$ (\%) & $P$ (\%)\\
+\midrule
+$a=\rc$ (original two wires) & 9.46 & $-7.79$ & 12.71 & 8.84\\
+$a=R_{\rm e}/\sqrt3$ & 10.29 & $+7.27$ & 15.30 & 8.61\\
+\bottomrule
+\end{tabular}
+\end{center}
+The size-based load overestimates transition speeds and increases their typical absolute error. Its outer score is slightly smaller. A resolved-load test would need gas profiles as well as stellar light.
+
+\head{5 \quad Fluid motion beneath the interface}
+Let an inviscid, incompressible fluid of density $\rho_{\rm f}$ occupy $-d<z<0$, with a flat impermeable bed at $z=-d$. Above the surface we take the pressure to be fixed and neglect the inertia of the upper medium. Assume irrotational flow, so the velocity is $\mathbf{v}_{\rm f}=\nabla_3\chi$, where $\chi(\mathbf{x},z,t)$ is a velocity potential. Incompressibility gives the bulk equation and the bed condition,
+\[
+ \nabla_3^2\chi=0,\qquad \partial_z\chi=0\quad(z=-d).
+\]
+The subscript distinguishes three-dimensional fluid derivatives from the in-plane derivatives used earlier. Linearizing at the undisturbed interface $z=0$ gives the kinematic and dynamic boundary conditions
+\begin{equation}
+ u_t=\partial_z\chi\big|_0,\qquad
+ \rho_{\rm f}\chi_t\big|_0=T\nabla^2u-\kappa u-\beta\Sigma .
+\end{equation}
+The first condition says that the surface moves with the fluid. The second follows from the linear Bernoulli pressure and the capillary pressure associated with surface curvature [7]. The term $\beta\Sigma$ is the applied load pressure from section 2. A positive $\kappa$ represents a restoring force per displacement. For a liquid in an externally imposed downward gravitational acceleration $g_{\rm ext}$, $\kappa=\rho_{\rm f}g_{\rm ext}$. Such an external acceleration is a laboratory input. Its presence would need a separate physical account in a model of gravity itself.
+
+\textbf{How does a disturbance travel?} For a horizontal Fourier mode of wavenumber $k>0$, the bulk solution is
+\[
+ \chi_k(z,t)=\chi_k(0,t)\frac{\cosh[k(z+d)]}{\cosh(kd)},\qquad
+ \partial_z\chi_k(0,t)=k\tanh(kd)\chi_k(0,t).
+\]
+Eliminating $\chi_k$ from (9) gives a forced oscillator for each surface mode,
+\begin{equation}
+ \frac{\rho_{\rm f}}{k\tanh(kd)}\ddot u_k+(Tk^2+\kappa)u_k
+ =-\beta\Sigma_k .
+\end{equation}
+The inertia depends on wavelength because a long surface disturbance moves a different volume of fluid. The unforced dispersion relation is
+\[
+ \omega^2=\frac{k\tanh(kd)}{\rho_{\rm f}}(Tk^2+\kappa).
+\]
+This recovers the standard capillary--gravity wave formula [7]. With negligible restoring force, deep fluid gives $\omega^2\simeq Tk^3/\rho_{\rm f}$, while shallow fluid gives $\omega^2\simeq Td\,k^4/\rho_{\rm f}$. Thus an interface on a fluid has a different dynamics from a membrane with a constant local inertia.
+
+\textbf{Where does the wire potential appear?} For a time-independent load at rest, $u_t=0$ and the equilibrium velocity can vanish. Equation (9) then reduces to
+\[
+ T\nabla^2u-\kappa u=\beta\Sigma.
+\]
+At $\kappa=0$ this is precisely the equation that produced the two-wire potential. Fluid motion supplies a route for disturbances and energy exchange around that equilibrium. It does not determine the static mass normalization in (8). An inviscid disturbance generally oscillates or propagates. Settling into equilibrium requires outgoing waves or dissipation.
+
+\textbf{Energy and orbital motion.} To quadratic order, the conserved energy for a fixed load, stationary boundaries and no energy flux through the sides is
+\[
+ E_{\rm fluid}=\frac{\rho_{\rm f}}2\int_{-d}^{0}\!\int_D
+ |\nabla_3\chi|^2\,\dd^2x\,\dd z
+ +\int_D\left[\frac T2|\nabla u|^2+\frac\kappa2u^2+\beta\Sigma u\right]\dd^2x .
+\]
+For a moving load, its time dependence changes this field energy at rate $\beta\int_D u\,\partial_t\Sigma\,\dd^2x$, before boundary fluxes are included. A source dynamics with the same potential-energy coupling accounts for the opposite exchange. In our interpretation a star responds to $-\beta\nabla u$. Its orbital speed is distinct from the fluid velocity $\nabla_3\chi$. Fluid need not rotate with the star. A moving body could also emit surface waves, and viscosity could produce drag. A viable galactic medium must make those losses consistent with persistent stellar orbits.
+
+\textbf{When is the logarithm a good approximation?} Positive $\kappa$ introduces a screening length $\ell=\sqrt{T/\kappa}$. The unscreened profile requires radii well inside this length and a boundary sufficiently far away. The full surface energy $T(\sqrt{1+|\nabla u|^2}-1)$ changes the static equation at large slopes. Our solution requires $|u'|=|\Phi_{\rm s}'|/\beta\ll1$. The fluid approximation also requires small surface excursions relative to the depth and the wavelengths being considered.
+
+\textbf{What has the analogy supplied?} A positive-tension interface and a standard smooth disk load generate the two-wire logarithm by energy minimization. The generalized model also has an explicit positive load. The fluid equations specify propagation, energy exchange and the static limit. The coupling specifies how a test body responds to the displacement. A physical spacetime theory would additionally have to fix the mass normalization, derive the loading rule, and predict light bending. The present equations isolate those requirements while providing a classical equilibrium realization of the rotation law.
+
+{\small\raggedright
+\textbf{Calculation.} The companion script \texttt{experiments/interface\_model.py} reproduces the table and verifies (7) by numerical integration.\par
+\textbf{References}\par
+\setlength{\parskip}{1pt}
+{}[1] J. R. Landers (2026). \textit{A geometric model for galaxy rotation curves}. Companion manuscript.\\
+{}[2] OpenAI (2026). \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\textit{Arithmetic tensor geometry}}, Section 1.1. Preprint.\\
+{}[3] J. W. M. Bush. \href{https://thales.mit.edu/bush/wp-content/uploads/2024/02/Lec-6-Interfacial-Flows.pdf}{\textit{Interfacial flows}}. MIT lecture notes.\\
+{}[4] J. Bovy. \href{https://galaxiesbook.org/chapters/II-01.-Gravitation-in-Galactic-Disks_2-Simple-gravitational-potentials-for-flattened-mass-distributions.html}{\textit{Dynamics and astrophysics of galaxies}}, section on the Kuzmin disk.\\
+{}[5] J. R. Landers (2026). \textit{Does the size of a galaxy set the shape of its rotation curve?} Companion manuscript.\\
+{}[6] F. Lelli, S. S. McGaugh and J. M. Schombert (2016). \href{https://doi.org/10.3847/0004-6256/152/6/157}{SPARC: Mass models for 175 disk galaxies}. \textit{AJ} \textbf{152}, 157. \href{https://doi.org/10.5281/zenodo.16284118}{Data archive}.\\
+{}[7] R. Fitzpatrick. \href{https://farside.ph.utexas.edu/teaching/336L/Fluidhtml/node158.html}{\textit{Capillary waves at an interface}}. University of Texas fluid mechanics notes.
+}
+\end{document}
+

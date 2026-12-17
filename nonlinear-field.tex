@@ -1,0 +1,221 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A nonlinear field equation for galactic rotation from an effective tension medium},pdfauthor={J. R. Landers}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries #1}\par\nobreak}
+\newcommand{\vb}{v_{\rm b}}
+\newcommand{\rc}{r_{\rm c}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\med}{\operatorname{median}}
+\newcommand{\J}{\mathbf J}
+\linespread{0.97}\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\begin{center}
+{\LARGE\bfseries A nonlinear field equation for galactic rotation\\ from an effective tension medium\par}
+\vspace{6pt}
+{\large J. R. Landers}\par
+17 December 2026
+\end{center}
+
+\textbf{Abstract.} A tensioned surface can reproduce the shape of the two-wire rotation law, but its limiting squared speed grows linearly with the applied mass. We ask which local field energy gives both flat rotation and the observed square-root dependence of squared speed on baryonic mass. Within a class of homogeneous power laws these conditions select a cubic gradient energy in three dimensions. Requiring cancellation of the leading Newtonian correction selects a particular extension within a family of saturating responses. For a Kuzmin disk the resulting field gives the two-wire potential exactly. We solve the nonlinear equation for reconstructed stellar and gas distributions in 149 SPARC galaxies. The typical absolute speed error is $9.18\%$, compared with $9.27\%$ for a light-based wire approximation. The difference is inconclusive. Near the transition the field underpredicts speeds by $6.79\%$. This discrepancy persists under changes in disk thickness and numerical resolution.
+
+\head{1 \quad What sets the speed at large radius?}
+Consider a circular orbit of radius $R$ in the plane of a galaxy. Write its potential per unit mass as the sum of the Newtonian baryonic potential $\Phi_{\rm b}$ and an extra potential $W$. Then
+\begin{equation}
+ v^2=\vb^2+R\,\partial_R W,\qquad \vb^2=R\,\partial_R\Phi_{\rm b}.
+\end{equation}
+In the two-wire construction [1,2] the moving length is the diagonal of a right triangle and the second length is fixed. The logarithm of their total length gives
+\begin{equation}
+ W=K\ln\!\left(\frac{\sqrt{R^2+a^2}+b}{L_*}\right),\qquad
+ K=\sqrt{GMa_0},\qquad \rc=\sqrt{GM/a_0}.
+ \label{wire}
+\end{equation}
+Here $M$ is the baryonic mass, $a$ sets the height of the triangle, $b$ is the fixed length and $L_*$ sets an arbitrary zero of potential. The original choice was $a=b=\rc$. Arithmetic tensor geometry motivated the sum of lengths [1]. The logarithmic coupling and the scales in (\ref{wire}) were physical inputs.
+
+A tensioned interface [3] explains why such a logarithm might arise. Let $u$ be a small vertical displacement, $T$ the tension, $\Sigma$ the applied surface mass density and $W=\beta u$ the potential felt by a test body. Minimizing the surface energy gives
+\begin{equation}
+ T\nabla_2^2u=\beta\Sigma,\qquad
+ R\,\partial_R W=\frac{\beta^2}{2\pi T}M_2(<R),
+\end{equation}
+where $M_2$ is the enclosed projected mass. The second equation follows by integrating the first over a circle. With constant $T$ and $\beta$, quadrupling the load quadruples the limiting squared speed. The idealized baryonic Tully--Fisher scaling $v_\infty^4=GMa_0$ instead requires it to double [4]. Can the same local response work for different masses?
+
+\head{2 \quad Counting the powers of radius and mass}
+Let $g=|\nabla W|$. In $D$ Euclidean dimensions consider a homogeneous medium with gradient energy density $F=Cg^p$, $C>0$ and $p>1$. Add the source term $\rho W$ and fix the potential on a distant boundary. Variation and radial integration outside a spherical load give
+\[
+ \nabla\cdot\left(F'(g)\frac{\nabla W}{g}\right)=\rho,
+ \qquad S_{D-1}r^{D-1}Cp\,g^{p-1}=M,
+\]
+where $S_{D-1}$ is the area of the unit sphere in $D$ dimensions and $r$ is spherical radius. On the outward-increasing branch the extra squared speed is
+\begin{equation}
+ q=rg\ \propto\ M^{1/(p-1)}r^{(p-D)/(p-1)}.
+\end{equation}
+Flat rotation requires $p=D$. The mass exponent fixes $p=3$. Together they select a three-dimensional cubic energy within this class. The coefficient needed for the stipulated normalization is $C=1/(12\pi Ga_0)$. The acceleration $a_0$ remains empirical.
+
+The extra power of radius has a simple origin. Equating the radial energy of a spherical shell to that of a planar ring gives
+\[
+ 4\pi r^2\frac{g^3}{12\pi Ga_0}\,\dd r
+ =2\pi r\frac{r g^3}{6\pi Ga_0}\,\dd r .
+\]
+A planar calculation needs an explicit factor of $r$ in its energy density. In the bulk this factor comes from the area through which the flux passes. The two radial problems agree for equal mass per radial interval. A flattened galaxy requires a separate solution.
+
+\head{3 \quad How should the field approach its limiting speed?}
+We retain the cubic law at small $g$ and allow the medium to stiffen as $g$ approaches $a_0$. For a prescribed three-dimensional source we propose the static energy
+\begin{equation}
+ {\cal E}[W]=\int\!\left[F_n(g)+\rho W\right]\dd^3x,\qquad
+ F_n(g)=\frac{1}{4\pi Ga_0}\int_0^g\frac{t^2}{(1-t/a_0)^n}\,\dd t .
+\end{equation}
+For $n>0$ take $0\le g<a_0$. The case $n=0$ is the unrestricted cubic law. The effective tension here means the coefficient $F_n'(g)/g$ multiplying the potential gradient in the variation. For $W=\beta u$ the corresponding coefficient of $\nabla u$ is $\beta^2 F_n'(g)/g$. In three dimensions it has units of energy per volume. It measures a bulk stiffness. Ordinary surface tension has units of energy per area.
+
+With $s=g/a_0$, stationarity and the separate Newtonian equation give
+\begin{equation}
+ \boxed{\displaystyle
+ \nabla\cdot\J=4\pi G\rho,\qquad
+ \J=\frac{s}{(1-s)^n}\nabla W,\qquad
+ \nabla^2\Phi_{\rm b}=4\pi G\rho .}
+ \label{flux}
+\end{equation}
+The flux vanishes at zero gradient. Its magnitude increases with $g$, so the gradient energy is convex. The law contains neither the galaxy's center nor its total mass. Both enter through the source. The cap applies only to the extra acceleration.
+
+For an isolated point mass, $|\J|=GM/r^2$. Put $y=\rc/r$. Taking the positive square root and expanding at large radius gives
+\[
+ s=y(1-s)^{n/2}=y-\frac n2y^2+O(y^3).
+\]
+Adding the Newtonian contribution $GM/r=Ky$ yields
+\begin{equation}
+ v^2=K\left[1+\left(1-\frac n2\right)\frac{\rc}{r}
+                  +O\!\left(\frac{\rc^2}{r^2}\right)\right].
+\end{equation}
+Every member approaches the same plateau. We impose the stronger condition that the first correction vanish. Within this family it selects $n=2$. Other functions can have the same expansion. In particular, neither energy conservation nor the mass scaling alone fixes this choice.
+
+\textbf{Relation to modified gravity.} The low-acceleration cubic operator is familiar from the Bekenstein--Milgrom theory [5]. Here a nonlinear scalar field supplements Newtonian gravity, as in scalar-field formulations of modified Newtonian dynamics (MOND) [6]. The distinction matters for disks. Equation (\ref{flux}) fixes the divergence of $\J$. In general $\J$ and $\nabla\Phi_{\rm b}$ can differ by a divergence-free field, so a pointwise rescaling of the Newtonian force need not give a potential.
+
+\head{4 \quad An exact disk solution}
+A Kuzmin disk supplies an exception. Follow the displaced-center construction of Brada and Milgrom [7]. In cylindrical coordinates define
+\begin{equation}
+ D=\sqrt{R^2+(a+|z|)^2},\qquad
+ \Sigma(R)=\frac{Ma}{2\pi(R^2+a^2)^{3/2}},\qquad
+ \Phi_{\rm b}=-\frac{GM}{D}.
+\end{equation}
+Above the disk the field looks like that of a point mass below it. Below the disk the center is reflected. In either open half-space $|\nabla D|=1$ and $\J=GM\nabla D/D^2$ has zero divergence. Across the plane the jump in its vertical component is
+\[
+ J_z(0^+)-J_z(0^-)=\frac{2GMa}{(R^2+a^2)^{3/2}}=4\pi G\Sigma(R).
+\]
+Thus this flux supplies the required disk source. For $n=2$ the relation $s/(1-s)=\rc/D$ integrates immediately,
+\begin{equation}
+ \frac{\dd W}{\dd D}=\frac{K}{D+\rc},\qquad
+ \boxed{\displaystyle W=K\ln\!\left(\frac{D+\rc}{L_*}\right).}
+\end{equation}
+At $z=0$ this is precisely (\ref{wire}) with $b=\rc$. One length comes from the spatial distribution of the load and the other from the response to its mass. The uncapped cubic law would give $K\ln(D/L_*)$, the one-wire potential.
+
+Writing $d=\sqrt{R^2+a^2}$, the full circular speed in the plane is
+\begin{equation}
+ v^2=\frac{GMR^2}{d^3}+\frac{KR^2}{d(d+\rc)} .
+ \label{disk}
+\end{equation}
+At the center $v$ grows linearly with $R$. At large radius the two terms of order $1/R$ cancel and $v_\infty^4=GMa_0$. For $a=\rc$ the extra term reduces to $K(1-\rc/d)$. The fixed length has emerged without introducing a second material wire.
+
+\head{5 \quad From an ideal disk to 149 galaxies}
+A real galaxy can have a compact bulge, an extended gas disk and several peaks in its stellar distribution. We now use the same reconstructed mass density in both equations (\ref{flux}). This tests whether the two-wire result survives when the displaced-center symmetry is lost.
+
+\textbf{Mass models.} We use SPARC [8] with the cuts of [1]. We retain quality flags 1 and 2, inclinations of at least $30^\circ$, positive radii, positive observed speeds and positive baryonic squared speeds. The reported speed error may not exceed $10\%$ of the observed speed. This leaves 2,700 measurements. For luminosity $L$ at $3.6\,\mu{\rm m}$ in solar units and masses in solar masses, we use
+\[
+ M=0.5L+1.33M_{\rm HI},\qquad
+ \vb^2=V_{\rm gas}|V_{\rm gas}|+0.5V_{\rm disk}|V_{\rm disk}|
+                  +0.7V_{\rm bul}|V_{\rm bul}|.
+\]
+These are the catalog mass proxy and signed Newtonian contributions used throughout the series. We fix $a_0=1.2\times10^{-10}\,{\rm m\,s^{-2}}$. The mass proxy sets the units for the reconstruction. Its total mass is a soft constraint.
+
+We fit nonnegative annular masses to the catalog gas and stellar disk contributions at all tabulated radii. Each annulus is Gaussian in log radius with angular density proportional to $\exp[-\mu^2/(2h^2)]$, where $\mu=\cos\theta$ and $h=0.10$. The spherical bulge uses a nondecreasing enclosed mass inferred from its catalog speed. Observed orbital speeds enter selection and scoring only. Midplane forces leave the vertical structure uncertain.
+
+\textbf{Solving the field.} Use $\rc$, $K$ and $a_0$ as units of length, potential and acceleration. Set $u=\ln r$ in these units and $\mathbf j=r^2\J$. In the upper hemisphere let $L(u,\mu)$ denote the mass inside $r$ between the plane and angular coordinate $\mu$, including its reflected counterpart, in units of $M$. \par We express the flux in terms of a scalar $H$ using
+\begin{equation}
+ j_r=\partial_\mu H,\qquad
+ j_\theta=\frac{\partial_u(H-L)}{\sqrt{1-\mu^2}},\qquad
+ r\nabla W=\frac{\mathbf j}{\sqrt{|\mathbf j|}+|\mathbf j|/r}.
+\end{equation}
+The first two relations enforce the source divergence, with $H(u,0)=0$ and $H(u,1)=L(u,1)$. The third inverts the $n=2$ response. We vary $H$ until the recovered gradient is curl-free. Specifically, we minimize
+\[
+ \int\!\!\int \left[\int_0^{|\mathbf j|}\frac{t\,\dd t}{\sqrt t+t/r}\right]\dd u\,\dd\mu
+\]
+using linear triangles and damped Newton steps. The radial ends are distant equipotentials. We add the recovered midplane contribution to the Newtonian squared speed of the reconstructed source.
+
+\textbf{Checks.} The maximum relative error in the extra radial force for a razor-thin Kuzmin disk with $a=\rc$ is $0.32\%$ over $0.5<R/a<30$ on the finer analytic test grid. For the galaxies we increase the mesh from 360 radial nodes and 24 angular intervals to 600 and 40, and the Newtonian harmonic degree from 40 to 56. The median absolute relative speed change is $0.018\%$ and its 95th percentile is $0.81\%$. All 596 solves, including thickness variations, reached the prescribed residual tolerance.
+
+\head{6 \quad Where the prediction misses}
+For each galaxy take the median of $100|v/v_{\rm obs}-1|$ over its selected radii. Let $P$ be the median of these values across galaxies. The signed bias $B$ uses the same procedure without the absolute value. Put $x=R/\rc$. The transition interval $0.5\le x<1$ contains 461 points in 105 galaxies. The outer interval $x\ge3$ contains 811 points in 120 galaxies.
+
+For both wire approximations we retain the catalog $\vb^2$ and add only the second term of (\ref{disk}). The light-based choice $a=R_e/\sqrt3$ identifies the half-light radius with the Kuzmin half-mass radius. The empirical radial acceleration relation (RAR) [9] uses $v^2=\vb^2/[1-\exp(-\sqrt{\vb^2/(Ra_0)})]$.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & All radii & \multicolumn{2}{c}{Transition} & Outer radii\\
+\cmidrule(lr){2-2}\cmidrule(lr){3-4}\cmidrule(l){5-5}
+Prediction & $P$ (\%) & $P$ (\%) & $B$ (\%) & $P$ (\%)\\
+\midrule
+Original wires, $a=\rc$ &9.46&12.71&$-7.79$&8.84\\
+Light-based wires &9.27&11.13&$-0.58$&8.94\\
+Empirical RAR &9.64&10.55&$-0.47$&10.22\\
+Nonlinear field &9.18&13.27&$-6.79$&9.13\\
+\bottomrule
+\end{tabular}
+\end{center}
+Figure 1 shows a systematic shortfall in speed extending beyond $x=1$. The bias reaches $-7.66\%$ at $1.5\le x<2$ and approaches zero between three and five transition radii.
+\begin{center}
+\begin{tikzpicture}[x=1.54cm,y=.228cm,font=\footnotesize]
+\foreach \y in {-8,-4,0,4}{
+ \draw[black!16] (.5,\y)--(9.5,\y);
+ \node[left] at (.5,\y){$\y$};}
+\draw[black!60] (.5,0)--(9.5,0);
+\node[rotate=90] at (-.22,-2){Signed bias (\%)};
+\foreach \i/\t in {1/{$<0.25$},2/{0.25--0.5},3/{0.5--0.75},4/{0.75--1},5/{1--1.5},6/{1.5--2},7/{2--3},8/{3--5},9/{5+}}
+ \node at (\i,-9.5){\t};
+\node at (5,-11.3){Radius in units of $\rc$};
+\foreach \i/\a/\b in {1/3.82/3.61,2/-1.43/.78,3/-6.42/-.85,4/-6.19/-3.33,5/-7.4/-3.59,6/-7.66/-1.26,7/-4.99/.78,8/-.10/2.31,9/1.08/-1.85}{
+ \draw[black!35] (\i-0.055,\a)--(\i+0.055,\b);
+ \draw[fill=white,thick] (\i+0.055,\b) circle (2.3pt);
+ \fill[blue!55!black] (\i-0.055,\a) circle (2.3pt);}
+\fill[blue!55!black] (3,6) circle (2.3pt);
+\node[right] at (3,6){Nonlinear field};
+\draw[fill=white,thick] (5.6,6) circle (2.3pt);
+\node[right] at (5.6,6){Light-based wires};
+\end{tikzpicture}
+\parbox{.96\linewidth}{\small\textbf{Figure 1.} Signed speed errors in nine radial intervals. Each point gives the median of the galaxy medians in that interval. The bins contain 35 to 123 galaxies. Gray segments connect the two predictions for the same sample.}
+\end{center}
+
+\textbf{Does the overall difference matter?} The nonlinear field reduces the absolute error in 69 of 149 galaxies relative to the light-based wires. Its change in overall $P$ is $-0.09$ percentage points. In 10,000 paired resamples of whole galaxies the central $95\%$ interval is $[-1.31,1.97]$ percentage points. The median within-galaxy root mean square of $\log_{10}(v/v_{\rm obs})$ rises from $0.0502$ to $0.0553$ dex. Each region has its own set of galaxies and medians. The overall score is computed afresh from individual radii.
+
+\textbf{Does thickness explain the shortfall?} Halving and doubling $h$ give transition biases of $-7.06\%$ and $-6.30\%$. Refining the grid gives $-7.02\%$. Substituting the catalog Newtonian speed while keeping the computed extra force gives $-6.45\%$. None of these changes accounts for the discrepancy. The resampling intervals omit uncertainties in distance, inclination and mass-to-light ratio. We have used these galaxies in developing the model. The comparison supplies no independent ranking of gravity theories or fitted dark halos.
+
+\head{7 \quad What has the medium explained?}
+The same local field equation gives the mass scaling of the outer speed and the exact two-wire logarithm for an ideal disk. The result separates the role of the load from the role of the response. A Kuzmin profile determines the diagonal length. The assumed rise in stiffness supplies the fixed length. The exponent follows only after we impose cancellation of the first outer correction within a chosen family.
+
+For reconstructed galaxies the strongest constraint on this proposal comes from intermediate radii. A response law justified independently of these rotation curves must explain why speeds there are systematically higher than the computed values while preserving the outer behavior. A useful test would fix that law before examining a separate galaxy sample with resolved stellar and gas maps.
+
+The present theory describes static equilibrium. It supplies no inertia, wave equation or microscopic origin for the medium. A vortex is unnecessary. A physical account of the acceleration scale, the coupling to light and the high-acceleration limit remains open.
+
+{\small\raggedright
+\textbf{Calculation.} Run \texttt{experiments/nonlinear\_disk.py} followed by \texttt{experiments/nonlinear\_scores.py}. The companion note \texttt{nonlinear\_disk.md} describes the reconstruction and numerical checks.\par
+\textbf{References}\par
+\setlength{\parskip}{1pt}
+{}[1] J. R. Landers (2026). \textit{A geometric model for galaxy rotation curves}. Companion manuscript.\\
+{}[2] J. R. Landers (2026). \textit{Does the size of a galaxy set the shape of its rotation curve?} Companion manuscript.\\
+{}[3] J. R. Landers (2026). \textit{A tensioned interface behind the two-wire rotation law}. Companion manuscript.\\
+{}[4] F. Lelli et al. (2019). \href{https://arxiv.org/abs/1901.05966}{The baryonic Tully--Fisher relation for different velocity definitions}.\\
+{}[5] J. Bekenstein and M. Milgrom (1984). \href{https://adsabs.harvard.edu/pdf/1984ApJ...286....7B}{Does the missing mass problem signal the breakdown of Newtonian gravity?} \textit{ApJ} \textbf{286}, 7.\\
+{}[6] H. S. Zhao and B. Famaey (2006). \href{https://doi.org/10.1086/500805}{Refining the MOND interpolating function and TeVeS Lagrangian}. \textit{ApJ} \textbf{638}, L9.\\
+{}[7] R. Brada and M. Milgrom (1995). \href{https://arxiv.org/abs/astro-ph/9407071}{Exact solutions and approximations of MOND fields of disk galaxies}. \textit{MNRAS} \textbf{276}, 453.\\
+{}[8] F. Lelli, S. S. McGaugh and J. M. Schombert (2016). \href{https://doi.org/10.5281/zenodo.16284118}{SPARC data}. \textit{AJ} \textbf{152}, 157.\\
+{}[9] S. S. McGaugh, F. Lelli and J. M. Schombert (2016). \href{https://arxiv.org/abs/1609.05917}{Radial acceleration relation in rotationally supported galaxies}. \textit{Phys. Rev. Lett.} \textbf{117}, 201101.
+}
+\end{document}
+
+
+
