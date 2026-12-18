@@ -7,11 +7,11 @@
   <meta name="description" content="Explore five papers on arithmetic tensor geometry and gravitation through a spatial map, equations, citations, and manuscript comparisons.">
   <title>paper explorer — geometry / gravitation</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <script defer src="papers.js"></script>
   <script defer src="scores.js"></script>
   <script defer src="math.js?v=2"></script>
-  <script defer src="map.js?v=2"></script>
+  <script defer src="map.js?v=3"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -25,16 +25,24 @@
     <div class="collection-line"><span><b aria-hidden="true">●</b> FIVE PAPERS / TEN SELECTED REFERENCES</span><span>from wire geometry to the measured disk</span></div>
     <main>
       <section id="workspace" aria-label="Research map and similarity matrix">
-        <div id="scene"><canvas tabindex="0" aria-label="Spatial research map. Drag to rotate, scroll or pinch to zoom. Arrow keys rotate; Tab reaches paper buttons."></canvas><div id="markers"></div><div id="hint" role="tooltip" hidden></div></div>
-        <div id="matrix" hidden></div>
+        <div class="map-header">
         <div class="topbar"><div class="segmented" aria-label="Explorer view"><button id="showMap" aria-pressed="true"><i data-icon="cube"></i>3D map</button><button id="showMatrix" aria-pressed="false"><i data-icon="grid"></i>Similarity</button></div><div class="topbar-actions"><button id="filter" aria-expanded="false" aria-controls="filters"><i data-icon="tune"></i>Filters<span hidden> ·</span></button><button id="expand" class="icon framed" title="Expand map" aria-label="Expand map" aria-pressed="false"><i data-icon="expand"></i></button></div></div>
-        <div id="filters" hidden><div class="line"><strong>Map filters</strong><button id="clear" class="more">Reset</button></div><div id="categories"></div><label><input type="checkbox" id="refs" checked>Outside literature</label><label><input type="checkbox" id="refLabels" checked>Literature labels</label><label><input type="checkbox" id="cites" checked>Citation arrows</label><label><input type="checkbox" id="focusOnly">Selected neighborhood only</label><div class="line threshold-label"><label for="threshold">Minimum text similarity</label><output id="cut" for="threshold">0.30</output></div><input type="range" id="threshold" min="0" max="1" step="0.01" value="0.30"></div>
         <div class="map-title"><p class="micro">THE RESEARCH CONSTELLATION</p><h1>follow the <span>ideas.</span></h1><p>Choose a paper. Trace its assumptions.</p></div>
+        </div>
+        <div class="map-viewport">
+          <div id="scene"><canvas tabindex="0" aria-label="Spatial research map. Drag to rotate, scroll or pinch to zoom. Arrow keys rotate; Tab reaches paper buttons."></canvas><div id="markers"></div><div id="hint" role="tooltip" hidden></div></div>
+          <div id="matrix" hidden></div>
+          <div id="empty" hidden>No works match.<button id="restore" class="more">Show all</button></div>
+        </div>
+        <div class="map-footer">
+        <div class="map-status">
         <div class="legend" id="legend"></div>
         <div id="tools"><button class="icon" id="orbit" title="Auto-rotate" aria-label="Auto-rotate" aria-pressed="false"><i data-icon="orbit"></i></button><button class="icon" id="reset" title="Reset camera" aria-label="Reset camera"><i data-icon="reset"></i></button><span></span><button class="icon" id="minus" title="Zoom out" aria-label="Zoom out"><i data-icon="minus"></i></button><button class="icon" id="plus" title="Zoom in" aria-label="Zoom in"><i data-icon="plus"></i></button></div>
+        </div>
         <div id="guide"><span>drag to rotate · scroll to zoom</span><span id="key"></span></div>
-        <div id="empty" hidden>No works match.<button id="restore" class="more">Show all</button></div>
         <nav class="paper-rail" aria-label="Choose a manuscript"><span class="micro">PAPERS</span><div id="paper-shortcuts"></div></nav>
+        </div>
+        <div id="filters" hidden><div class="line"><strong>Map filters</strong><button id="clear" class="more">Reset</button></div><div id="categories"></div><label><input type="checkbox" id="refs" checked>Outside literature</label><label><input type="checkbox" id="refLabels" checked>Literature labels</label><label><input type="checkbox" id="cites" checked>Citation arrows</label><label><input type="checkbox" id="focusOnly">Selected neighborhood only</label><div class="line threshold-label"><label for="threshold">Minimum text similarity</label><output id="cut" for="threshold">0.30</output></div><input type="range" id="threshold" min="0" max="1" step="0.01" value="0.30"></div>
       </section>
       <aside aria-label="Selected work"><button id="grip" aria-label="Scroll to selected paper" aria-controls="reading">Selected paper ↓</button><div id="reading" tabindex="-1"></div><div id="actions"></div></aside>
     </main>

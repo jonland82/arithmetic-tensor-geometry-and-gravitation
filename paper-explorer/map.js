@@ -76,13 +76,11 @@ function researchMap(nodes, select, preview, compare) {
   }
   function point(n){
     const [x,y,z]=n.pos;
-    const tight=w<620||h<480;
     const depth=z*.72, correct=1-depth/2.35;
     const width=Math.max(w-96,w*.86);
-    const height=w<620?Math.max(h-290,h*.40):Math.max(h-(tight?145:175),h*.58);
+    const height=Math.max(h-110,h*.70);
     const p=project((x-.5)*width/unit*correct,(y-.5)*height/unit*correct,depth);
-    if(w<620)p.y+=21;
-    const size=clamp(unit*.024,12,24);
+    const size=clamp(w*.024,14,24);
     p.r=n.file?size*clamp(p.scale,.76,1.6)*(n===selection?1.46:1):5*clamp(p.scale,.8,1.45);
     return p;
   }
@@ -172,7 +170,7 @@ function researchMap(nodes, select, preview, compare) {
   }
   // Keep the closest papers readable. Hide a label if all four positions collide.
   function labels(sorted){
-    const tight=w<620||h<480;
+    const tight=w<620||h<320;
     const boxes=sorted.filter(n=>n.file||!tight).map(n=>[n.p.x,n.p.y,n.p.r+4,n.p.r+4]);
     for(const n of sorted){
       const {x,y,r}=n.p, b=n.button;

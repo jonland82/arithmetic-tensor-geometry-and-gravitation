@@ -44,3 +44,25 @@ main{height:calc(100svh - 178px)}
 @media(max-width:900px){.comparison{grid-template-columns:1fr}.comparison .entry .mark{display:inline-flex}.masthead nav a{display:none}}
 @media(max-width:820px){main{height:auto}.search-button{width:38px}.brand{font-size:14px}.brand small{font-size:12px}.collection-line{font-size:12px}#workspace{height:650px}.map-title{top:95px}.map-title .micro{font-size:12px}.map-title p:last-child{font-size:13px}.legend{bottom:180px;max-width:calc(100% - 50px)}#tools{bottom:134px}#guide{bottom:86px;flex-direction:column;align-items:start}.paper-rail .micro{font-size:12px}.mobile-source{font-size:14px}#grip{font-size:12px}#actions{padding-block:18px}.source-link{font-size:13px}.footer{font-size:12px}.comparison .entry{font-size:14px}.metric{font-size:13px}dialog{padding:22px}.map-title h1{font-size:35px}.topbar{gap:7px}.segmented button,#filter{font-size:12px;padding:7px}.framed{width:34px;height:34px}}
 @media(max-width:480px){.masthead{padding-inline:16px;gap:10px}.brand{font-size:13px;gap:8px}.brand img{width:26px;height:26px}.masthead nav{gap:0}.topbar{left:14px;right:14px}.segmented button,#filter{gap:4px;padding:7px 5px}.topbar-actions{gap:4px}#filter svg{display:none}.legend span{font-size:12px}.paper-rail{padding-inline:17px}#paper-shortcuts{gap:5px}#paper-shortcuts button{width:31px;font-size:12px}#matrix .grid{grid-template-columns:30px repeat(5,minmax(32px,1fr))}#matrix .grid>button,#matrix .self{font-size:13px}.grid .mark{font-size:12px}#actions>a:first-child{font-size:13px}.metric{flex-wrap:wrap}.collection-line{padding-inline:17px}.tabs{gap:19px}}
+
+/* The moving map has its own clipped viewport, separate from text and controls. */
+main{min-height:760px}
+#workspace{display:grid;grid-template-rows:auto minmax(260px,1fr) auto}
+.map-header{padding:22px 25px 0;background:var(--bg);z-index:5}
+.topbar{position:static;pointer-events:auto}
+.map-title{position:static;max-width:none;padding:25px 0 22px}
+.map-title p:last-child{margin-bottom:0}
+.map-viewport{position:relative;min-height:0;overflow:hidden;isolation:isolate}
+#scene{inset:0}
+#matrix{inset:0;padding:25px 30px}
+.map-footer{position:relative;background:var(--bg);z-index:5}
+.map-status{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:15px 25px 0}
+.legend{position:static;max-width:none;flex:1;min-width:180px}
+#tools{position:static;flex:none;margin-left:auto}
+#guide{position:static;padding:12px 25px 18px;gap:8px 20px}
+.paper-rail{position:static;height:auto;min-height:61px;padding-block:12px}
+.matrix .map-status{display:none}
+.matrix .map-header{padding-bottom:22px}
+@media(max-width:1150px){.map-header{padding-inline:20px}.map-status{padding-inline:20px}#guide{padding-inline:20px}}
+@media(max-width:820px){main{min-height:0}#workspace,main.wide #workspace{height:auto;min-height:0;grid-template-rows:auto 390px auto}.map-header{padding:18px 20px 0}.map-title{padding-top:24px}.map-status{padding-inline:22px}.legend{max-width:none}#guide{padding-inline:22px}}
+@media(max-width:480px){.map-header{padding-inline:14px}.map-title{padding-inline:8px}.map-status{padding-inline:22px}.legend{max-width:none}}
