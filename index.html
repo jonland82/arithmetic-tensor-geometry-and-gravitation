@@ -18,6 +18,8 @@
     /* Keep explanations readable at the narrower desktop measure. */
     .paper p,.notes p,.demo p{font-size:15px;line-height:1.85}
     .hero-actions,.paper-links,.resource-links{flex-wrap:wrap}
+    .hero-grid>div:first-child{container-type:inline-size}
+    #page-title{font-size:min(14cqw,76px)}
     .diagram-top{flex-wrap:wrap}
     .diagram-label{font-size:18px}.diagram-math{font-size:19px}
     @media(max-width:480px){.diagram .diagram-label{font-size:23px}.diagram .diagram-math{font-size:24px}}
@@ -41,7 +43,7 @@
         <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Arithmetic tensor geometry &amp; gravitation</p>
         <div class="hero-grid">
           <div>
-            <h1 id="page-title">what shape<br>is <span>gravity?</span></h1>
+            <h1 id="page-title">Does ATG help<br>give gravity<br><span>a new shape?</span></h1>
             <p class="byline">jonathan r. landers / research notes / 2026</p>
             <p class="hero-copy">Inspired by OpenAI’s Arithmetic Tensor Geometry, these five papers develop a two-wire model of gravity to explore whether geometry can explain galaxy rotation curves without invoking dark matter. They trace the idea from a geometric construction to physical mechanisms and tests against the observed motions of stars and gas.</p>
             <div class="hero-actions"><a class="button" href="#papers">Read the papers <span aria-hidden="true">↓</span></a><a class="text-link" href="interface-demo/">Explore the model ↗</a></div>
