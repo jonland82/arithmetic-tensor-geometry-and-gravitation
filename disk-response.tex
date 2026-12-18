@@ -1,0 +1,142 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How does the distribution of stars and gas change the two-wire rotation law?},pdfauthor={J. R. Landers}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries #1}\par\nobreak}
+\newcommand{\vb}{v_{\rm b}}
+\newcommand{\rc}{r_{\rm c}}
+\newcommand{\gb}{g_{\rm b}}
+\newcommand{\geqv}{g_{\rm extra}}
+\newcommand{\gm}{g_{\rm miss}}
+\newcommand{\med}{\operatorname{median}}
+\newcommand{\unitg}{10^{-10}\,\mathrm{m\,s^{-2}}}
+\linespread{0.97}\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\begin{center}
+{\LARGE\bfseries How does the distribution of stars and gas\\ change the two-wire rotation law?\par}
+\vspace{6pt}
+{\large J. R. Landers}\par
+18 December 2026
+\end{center}
+
+\textbf{Abstract.} The two-wire model predicts orbital speeds in 149 disk galaxies with a typical error of $9.46\%$. After subtracting the Newtonian attraction of stars and gas, the corresponding error in the remaining acceleration is $32.59\%$. The model supplies too little acceleration near the transition to flat rotation. We use the exact solution for a Kuzmin disk to construct a correction that depends on the measured distribution of matter. In five tests on groups of galaxies excluded from the fit, the combined acceleration error falls to $27.19\%$ and the speed error to $8.74\%$. The revised model preserves the limiting speed. Its advantage over a simpler rule based on galaxy size remains uncertain.
+
+\head{1 \quad What does a good speed prediction conceal?}
+At radius $R$, let $v_{\rm obs}$ be the measured circular speed and $\vb^2$ the signed Newtonian contribution from stars and gas. The inward acceleration left to explain is
+\begin{equation}
+ \gm=\frac{v_{\rm obs}^2-\vb^2}{R},\qquad
+ \gb=\frac{\vb^2}{R},\qquad
+ v_{\rm pred}^2=\vb^2+R\geqv .
+\end{equation}
+Suppose $\vb^2$ accounts for $80\%$ of $v_{\rm obs}^2$. A model that supplies only half the missing acceleration predicts $v_{\rm pred}/v_{\rm obs}=\sqrt{0.9}$. A $50\%$ error in the correction has become a $5.1\%$ error in speed.
+
+The original two-wire model [1] assigns a length $\rc=\sqrt{GM/a_0}$ and a squared speed $K=a_0\rc$ to a galaxy of baryonic mass $M$. Put $x=R/\rc$. The extra potential $W$ and its radial derivative are
+\begin{equation}
+ W=K\ln(1+\sqrt{1+x^2}),\qquad
+ \frac{\geqv}{a_0}=\frac{1}{x}\left(1-\frac{1}{\sqrt{1+x^2}}\right).
+\end{equation}
+\begin{center}
+\includegraphics[width=.98\linewidth]{plots/disk-observations.pdf}\par
+\parbox{.98\linewidth}{\small\textbf{Figure 1.} Each red point is the median of galaxy medians in one radial bin. Blue gives the original prediction. The shaded envelope spans the middle $68\%$ of observed galaxy medians. The vertical band marks $0.5\le x<1$. The green fit in the right panel is described on page 2.}
+\end{center}
+\newpage
+\head{2 \quad Where should the profile change?}
+The original curve follows the decline of the inferred acceleration beyond $x\simeq3$. Near $x=0.73$ it supplies about $0.32$ in units of $\unitg$, against an inferred median of $0.54$. A smooth fit to the twenty red points in Figure 1 gives, in the same units,
+\begin{equation}
+ f(x)=0.8078\,\frac{1-\exp(-z^{1.291})}{z},\qquad z=x/1.1349 .
+\end{equation}
+We fitted a single peak with a declining tail by least squares. In each bin with $N$ galaxies we divided the residual by the larger of $0.025$ and $(P_{84}-P_{16})/(2\sqrt N)$, using percentiles of galaxy medians. These weights reduce the influence of the wide inner scatter. The peak moves from $x=1.27$ to $0.66$. Its location depends on the weighting.
+
+Copying (3) at all radii has a cost. Since $v_{\rm extra}^2=R\geqv$ and $a_0=1.2\times\unitg$, the limiting squared speed would become $K(0.8078)(1.1349)/1.2\simeq0.764K$. Can the inner pull increase while the outer speed stays fixed?
+
+\head{3 \quad From an ideal disk to the measured radial force}
+In the two-wire construction, arithmetic tensor geometry supplies the rule for adding lengths [1]. The coupling to gravity is a physical assumption. The same logarithm arises for a tensioned interface [2] and for an ideal disk in the nonlinear field model [3]. We use the latter solution to distinguish the geometry of the disk from the response to its mass.
+
+Let $R_{\rm e}$ enclose half the light and choose a Kuzmin scale length $\alpha R_{\rm e}$. Define
+\[
+ h=\alpha R_{\rm e}/\rc,\qquad d=\sqrt{x^2+h^2},\qquad \mu=x/d,\qquad y=\gb/a_0 .
+\]
+Just above a Kuzmin disk the Newtonian force points toward a displaced center [4]. Its magnitude in units of $a_0$ is $1/d^2$ and its radial component is $y_{\rm K}=\mu/d^2$. In the aligned solution of [3], the extra field magnitude $s$ in the same units satisfies $[s/(1-s)]^2=1/d^2$. Thus $s=1/(1+d)$ and its radial projection is $\mu s$.
+
+\textbf{Proposed approximation.} Retain this projection and replace the ideal radial input by a weighted mean of $y_{\rm K}$ and $y$. For $0\le c\le1$ set
+\begin{equation}
+ \boxed{\displaystyle F=\frac{1-c}{d^2}+c\,\frac{y}{\mu},\qquad
+ u=\sqrt F,\qquad \frac{\geqv}{a_0}=\mu\,\frac{u}{1+u}.}
+\end{equation}
+The division by $\mu$ estimates a field magnitude from a radial component. For a general disk neither this projection nor the mixing rule follows from the field equation. Equation (4) is an algebraic approximation in the disk plane.
+
+\textbf{Two checks.} If $y=y_{\rm K}$, every $c$ gives $\geqv/a_0=x/[d(d+1)]$, exactly the two-wire result with offset $h$. Setting $h=1$ recovers (2). For an isolated source with $x^2y\to1$, we have $\mu\to1$, $x^2 F\to1$ and $xu\to1$. Consequently $R\geqv\to K$ and $v_\infty^4=GMa_0$.
+
+\textbf{A numerical example.} Take $x=1$, $h=1/2$ and $c=3/4$. The ideal disk gives $y_{\rm K}=0.716$ and $\geqv=0.422a_0$. If the measured distribution gives $y=1.20$ at the same radius, (4) yields $F=1.206$ and $\geqv=0.468a_0$. For comparison, the original offset $h=1$ in (2) gives $0.293a_0$. In this example the change in disk size alone accounts for most of the increase.
+\newpage
+\head{4 \quad What changes from one galaxy to another?}
+For fixed $x$ and $h$, subtracting the ideal solution from (4) gives an exact expression for the change due to the measured radial force alone,
+\begin{equation}
+ \frac{\geqv}{a_0}-\frac{\mu}{1+d}
+ =\frac{c(y-y_{\rm K})}{(u+1/d)(1+u)(1+1/d)} .
+\end{equation}
+The denominator is positive. An excess of baryonic attraction over the ideal disk strengthens the extra force at that radius. A deficit weakens it. The full change from (2) also includes replacing the original offset by a length inferred from the light [5].
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{plots/disk-correction.pdf}\par
+\parbox{.98\linewidth}{\small\textbf{Figure 2.} Left, the revised prediction (purple) and observations (red), summarized as in Figure 1. Right, the vertical distance of each curve from (2), in units of $\unitg$. The purple curve joins medians of predictions for galaxies excluded from each fit. The dashed green curve uses (3) fitted to the full sample. The galaxies contributing to each bin vary with radius.}
+\end{center}
+
+\head{5 \quad Testing the correction on individual galaxies}
+We use SPARC [6] with the cuts of [1]. We keep quality flags 1 and 2, inclinations of at least $30^\circ$, positive $R,v_{\rm obs},\vb^2$ and speed errors at most $10\%$. With $S(v)=v|v|$, the catalog inputs give
+\[
+ \vb^2=S(v_{\rm gas})+0.5S(v_{\rm disk})+0.7S(v_{\rm bulge}),\qquad
+ \frac{M}{M_\odot}=0.5\frac{L_{3.6}}{L_{\odot,3.6}}+1.33\frac{M_{\rm HI}}{M_\odot}.
+\]
+We keep the catalog distances and inclinations. Of 2,700 measurements, 123 give $\gm\le0$. We retain them. Small residual accelerations make percentage errors sensitive to the assumed stellar masses.
+
+We divide 149 galaxies into five groups [5]. Each fit uses four groups and predicts the fifth. For (4) we minimize the mean across training galaxies of each galaxy's mean squared logarithmic speed ratio, with $0.01\le\alpha\le4$. The five fits give $\alpha=0.312$--$0.457$ and $c=0.632$--$0.889$, with medians $0.431$ and $0.761$. We use each fold's own values for prediction.
+
+We also refit the three parameters in (3) to the training medians in each fold. Its objective measures agreement with a typical radial profile. Equation (4) is fitted to individual rotation curves. These distinct objectives matter when assessing the two predictions.
+
+The size rule [5] uses $c=0$ and chooses $\alpha$ to remove the median signed transition bias in training. The empirical radial acceleration relation (RAR) [7] predicts total acceleration $\gb/[1-\exp(-\sqrt y)]$. Both use the same catalog inputs.
+\newpage
+\head{6 \quad How much of the discrepancy remains?}
+For each galaxy take the median of $100|\geqv-\gm|/|\gm|$ over retained radii, then take the median across galaxies to obtain $P_g$. Define $P_v$ similarly from $100|v_{\rm pred}/v_{\rm obs}-1|$. Omitting the absolute value in the speed score gives the signed bias $B_v$. All entries below are percentages. The transition contains 461 radii in 105 galaxies and the outer region contains 811 radii in 120 galaxies.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{All radii}&\multicolumn{3}{c}{Transition ($0.5\le x<1$)}& $x\ge3$\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(l){7-7}
+Prediction & $P_g$ & $P_v$ & $P_g$ & $P_v$ & $B_v$ & $P_v$\\
+\midrule
+Original two wires &32.59&9.46&59.64&12.71&$-7.79$&8.84\\
+Empirical fit (3) &31.25&9.66&52.09&12.39&$+2.44$&9.96\\
+Size rule [5] &28.82&9.31&47.02&11.66&$-0.84$&8.96\\
+Empirical RAR [7] &29.51&9.64&40.74&10.55&$-0.47$&10.22\\
+$c=1,\ \alpha=1/\sqrt3$ &29.42&8.60&51.40&11.50&$-5.51$&8.58\\
+Revised model (4) &27.19&8.74&46.10&10.45&$-0.50$&8.84\\
+\bottomrule
+\end{tabular}
+\end{center}
+Equation (4) lowers the acceleration error in 91 of 149 galaxies relative to (2). In units of $\unitg$, the typical absolute discrepancy falls from $0.101$ to $0.092$. Inside $x=0.5$ the revised $P_g$ is still $74.57\%$. The fixed projection in the penultimate row gives a smaller overall speed error but retains a substantial transition bias.
+\begin{center}
+\includegraphics[width=.95\linewidth]{plots/disk-pairs.pdf}\par
+\parbox{.98\linewidth}{\small\textbf{Figure 3.} Revised minus reference error in percentage points. Negative values favor (4). Bars show the central $95\%$ of 10,000 paired resamples of whole galaxies with predictions fixed. The Kuzmin reference uses $c=0,\ \alpha=1/\sqrt3$. The two panels have different horizontal scales.}
+\end{center}
+The change in $P_g$ relative to the original law is $-5.40$ percentage points, with interval $[-10.51,-0.70]$. Against the size rule the interval is $[-5.05,1.64]$. The sample guided the choice among several profiles. Resampling omits that selection, refitting and catalog systematics. A discriminating test would fix $\alpha$ and $c$ in advance and compare galaxies of similar mass and size whose gas distributions differ strongly. Equation (5) predicts where their extra forces should differ.
+
+{\small\textbf{Calculation.} See \texttt{experiments/geometry\_response.md} for scripts and data products.\par
+\textbf{References}\par
+\setlength{\parskip}{1pt}
+{}[1] J. R. Landers (2026). \textit{A geometric model for galaxy rotation curves}. Companion manuscript.\\
+{}[2] J. R. Landers (2026). \textit{A tensioned interface behind the two-wire rotation law}. Companion manuscript.\\
+{}[3] J. R. Landers (2026). \textit{A nonlinear field equation for galactic rotation from an effective tension medium}.\\
+{}[4] R. Brada and M. Milgrom (1995). \href{https://arxiv.org/abs/astro-ph/9407071}{Exact solutions and approximations of MOND fields of disk galaxies}. \textit{MNRAS} \textbf{276}, 453.\\
+{}[5] J. R. Landers (2026). \textit{Does the size of a galaxy set the shape of its rotation curve?} Companion manuscript.\\
+{}[6] F. Lelli, S. S. McGaugh and J. M. Schombert (2016). \href{https://doi.org/10.5281/zenodo.16284118}{SPARC data}. \textit{AJ} \textbf{152}, 157.\\
+{}[7] S. S. McGaugh, F. Lelli and J. M. Schombert (2016). \href{https://arxiv.org/abs/1609.05917}{Radial acceleration relation in rotationally supported galaxies}. \textit{Phys. Rev. Lett.} \textbf{117}, 201101.
+}
+\end{document}

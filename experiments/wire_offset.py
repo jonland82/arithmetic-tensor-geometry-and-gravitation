@@ -15,7 +15,7 @@ G = 4.30091e-6
 A0 = 1.2e-10 * 3.085677581491367e19 / 1e6
 
 
-def read_curves():
+def read_curves(include_errors=False):
     groups = []
     with zipfile.ZipFile(DATA / "Rotmod_LTG.zip") as archive:
         catalog = (DATA / "SPARC_Lelli2016c.mrt").read_text().splitlines()
@@ -35,6 +35,8 @@ def read_curves():
             rc = np.sqrt(G * mass / A0)
             groups.append(pd.DataFrame(dict(galaxy=name, x=r[keep]/rc, v=v[keep],
                                             vb2=vb2[keep], K=A0*rc, re_rc=float(fields[9])/rc)))
+            if include_errors:
+                groups[-1]["speed_error"] = err[keep]
     return pd.concat(groups, ignore_index=True)
 
 
