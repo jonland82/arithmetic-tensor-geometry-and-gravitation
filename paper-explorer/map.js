@@ -79,7 +79,7 @@ function researchMap(nodes, select, preview, compare) {
   function point(n){
     const [x,y,z]=n.pos;
     const p=project(x,y,z);
-    const size=clamp(unit*.081,14,34);
+    const size=clamp(unit*.081,14,34)*.85;
     p.r=n.file?size*clamp(p.scale,.76,1.6)*(n===selection?1.46:1):5*clamp(p.scale,.8,1.45);
     return p;
   }
