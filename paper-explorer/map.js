@@ -4,7 +4,7 @@ function researchMap(nodes, select, preview, compare) {
   const ctx = canvas.getContext('2d'), markers = document.querySelector('#markers');
   const orbit = document.querySelector('#orbit'), tip = document.querySelector('#hint');
   const defaultZoom = 0.765;
-  const defaultYaw=-.35, defaultPitch=.20;
+  const defaultYaw=-.13, defaultPitch=.06;
   let yaw=defaultYaw, pitch=defaultPitch, zoom=defaultZoom, panX=0, panY=0, w=0, h=0, unit, frame, lastTime;
   let selection, visible=[], lines=[], hovered, hoveredLine, spin=false, moved=false, pinched=false;
   const fingers = new Map();
@@ -79,7 +79,7 @@ function researchMap(nodes, select, preview, compare) {
   function point(n){
     const [x,y,z]=n.pos;
     const p=project(x,y,z);
-    const size=clamp(w*.024,14,24);
+    const size=clamp(unit*.081,14,34);
     p.r=n.file?size*clamp(p.scale,.76,1.6)*(n===selection?1.46:1):5*clamp(p.scale,.8,1.45);
     return p;
   }
@@ -186,13 +186,19 @@ function researchMap(nodes, select, preview, compare) {
       let found=false;
       for(const [dx,dy] of [[0,offset+H],[0,-offset-H],[offset+W,0],[-offset-W,0]]){
         const cx=clamp(x+dx, W+4,w-W-4),cy=y+dy;
-        if(!primary&&(cy-H<50||cy+H>h-50||Math.abs(cx-x-dx)>W||
-          boxes.some(([a,b,c,d])=>Math.abs(a-cx)<c+W&&Math.abs(b-cy)<d+H)))continue;
-        if(primary&&cy+H>h-48&&dy>0)continue;
+        if(cy-H<6||cy+H>h-6||Math.abs(cx-x-dx)>W||
+          boxes.some(([a,b,c,d])=>Math.abs(a-cx)<c+W&&Math.abs(b-cy)<d+H))continue;
+
         boxes.push([cx,cy,W,H]);n.cap.style.left=(cx-x+hit)+'px';n.cap.style.top=(cy-y+hit)+'px';
         found=true;break;
       }
-      n.cap.hidden=!found;
+      if(primary&&!found){
+        const cx=clamp(x,W+4,w-W-4),cy=y+(y>h/2?-1:1)*(offset+H);
+        boxes.push([cx,cy,W,H]);
+        n.cap.style.left=(cx-x+hit)+'px';
+        n.cap.style.top=(cy-y+hit)+'px';
+      }
+      n.cap.hidden=!found&&!primary;
     }
   }
   function invalidate(){if(!frame)frame=requestAnimationFrame(draw)}
@@ -219,7 +225,7 @@ function researchMap(nodes, select, preview, compare) {
   function measure(){
     for(const n of visible){
       n.cap.hidden=false;
-      if(n.file)n.cap.lastChild.textContent=w<620?(n.short||n.label):n.label;
+      if(n.file)n.cap.lastChild.textContent=w<720||h<480?(n.short||n.label):n.label;
     }
     for(const n of visible){n.width=n.cap.offsetWidth;n.height=n.cap.offsetHeight;}
   }

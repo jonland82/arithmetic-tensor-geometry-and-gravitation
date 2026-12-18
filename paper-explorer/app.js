@@ -94,7 +94,7 @@ function render(){
   $('#next').onclick=()=>step(1);
   $('#share').onclick=()=>copy(location.href.split('#')[0]+'#'+n.id,'Link copied');
   document.title=n.label+' · paper explorer / geometry & gravitation';
-  $('#paper-shortcuts').innerHTML=papers.map(p=>'<button data-go="'+p.id+'" aria-label="Paper '+num(p)+': '+p.label+'" aria-pressed="'+(chosen===p)+'" title="'+p.label+'">'+num(p)+'</button>').join('');
+  $('#paper-shortcuts').innerHTML=papers.map(p=>'<button data-go="'+p.id+'" aria-label="Paper '+num(p)+': '+p.label+'" aria-pressed="'+(chosen===p)+'" title="'+p.label+'">'+num(p)+'<span>'+p.short+'</span></button>').join('');
 }
 function choose(n,save=true){
   if(!n)return;
