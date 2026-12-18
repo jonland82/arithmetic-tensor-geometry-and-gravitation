@@ -7,7 +7,7 @@ const groups = [
 ];
 const papers = [
   {
-    id: '1', label: 'Geometric rotation', short: 'Geometry', group: 0, pos: [.28,.31,.15],
+    id: '1', label: 'Geometric rotation', short: 'Geometry', group: 0, pos: [-0.38, -0.3, 0.32],
     title: 'A geometric model for galaxy rotation curves', file: 'geometric-rotation',
     tags: ['ATG', 'Wire geometry', 'Mass scaling', 'SPARC'],
     intro: 'A logarithmic potential built from moving line segments produces flat outer rotation curves. The question is whether the geometry can also set a different limiting speed for each galaxy.',
@@ -25,7 +25,7 @@ const papers = [
     citations: ['atg','btfr','sparc','rar'], kind: 'Foundational paper', date: '17 December 2026'
   },
   {
-    id: '2', label: 'Size & rotation', short: 'Galaxy size', group: 0, pos: [.65,.22,-.12],
+    id: '2', label: 'Size & rotation', short: 'Galaxy size', group: 0, pos: [0.3, -0.42, -0.22],
     title: 'Does the size of a galaxy set the shape of its rotation curve?', file: 'size-and-rotation',
     tags: ['Wire geometry', 'Half-light radius', 'Transition bias', 'Cross-validation'],
     intro: 'Galaxies of equal baryonic mass can have different sizes. Letting a wire offset follow the observed half-light radius changes the rise of the curve while preserving its outer speed.',
@@ -42,7 +42,7 @@ const papers = [
     citations: ['1','atg','sparc','rar'], kind: 'Geometric extension', date: '17 December 2026', methods: 'experiments/inner_outer.py'
   },
   {
-    id: '3', label: 'Tensioned interface', short: 'Interface', group: 1, pos: [.23,.69,-.15],
+    id: '3', label: 'Tensioned interface', short: 'Interface', group: 1, pos: [-0.4, 0.28, -0.28],
     title: 'A tensioned interface behind the two-wire rotation law', file: 'interface-and-wires',
     tags: ['Surface tension', 'Kuzmin disk', 'Energy minimization', 'Mass scaling'],
     intro: 'A familiar equilibrium mechanism produces the same two-wire logarithm. A smooth disk load depresses an interface, and a body coupled to that displacement experiences an inward force.',
@@ -60,7 +60,7 @@ const papers = [
     citations: ['1','2','atg','bush','kuzmin','sparc','capillary'], kind: 'Equilibrium mechanism', date: '17 December 2026', methods: 'experiments/interface_model.md', demo: true
   },
   {
-    id: '4', label: 'Nonlinear field', short: 'Bulk field', group: 1, pos: [.66,.67,.22],
+    id: '4', label: 'Nonlinear field', short: 'Bulk field', group: 1, pos: [0.3, 0.34, 0.26],
     title: 'A nonlinear field equation for galactic rotation from an effective tension medium', file: 'nonlinear-field',
     tags: ['Cubic energy', 'Nonlinear field', 'Kuzmin disk', 'SPARC'],
     intro: 'A local bulk field addresses the mass-scaling problem of a constant-tension surface. Flat rotation and the required mass dependence select a cubic gradient energy within a homogeneous power-law class.',
@@ -78,7 +78,7 @@ const papers = [
     citations: ['1','2','3','btfr','bekenstein','zhao','brada','sparc','rar'], kind: 'Local field model', date: '17 December 2026', methods: 'experiments/nonlinear_disk.md'
   },
   {
-    id: '5', label: 'Disk response', short: 'Disk response', group: 2, pos: [.80,.45,-.12],
+    id: '5', label: 'Disk response', short: 'Disk response', group: 2, pos: [0.08, -0.02, 0.58],
     title: 'How does the distribution of stars and gas change the two-wire rotation law?', file: 'disk-response',
     tags: ['Disk response', 'Baryonic force', 'Cross-validation', 'Transition bias'],
     intro: 'A good speed prediction can conceal a large error in the extra acceleration. This paper uses the ideal-disk field solution to build a correction that responds to the measured distribution of stars and gas.',
@@ -97,16 +97,16 @@ const papers = [
   }
 ];
 const literature = [
-  {id:'atg',label:'Arithmetic tensor geometry',group:3,pos:[.08,.17,-.25],author:'OpenAI',year:2026,title:'Arithmetic tensor geometry',url:'https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf',intro:'Section 1.1 supplies the wire cost: length times log₂ of the index dimension, with additive costs for independent wires. The gravitational coupling is an additional hypothesis in this series.'},
-  {id:'btfr',label:'Baryonic Tully–Fisher',group:3,pos:[.40,.10,.05],author:'F. Lelli et al.',year:2019,title:'The baryonic Tully–Fisher relation for different velocity definitions',url:'https://arxiv.org/abs/1901.05966',intro:'The mass–velocity relation provides the empirical outer-scaling target used in Papers 01 and 04. The manuscript distinguishes a catalogued flat speed from an infinite-radius limit.'},
-  {id:'sparc',label:'SPARC',group:3,pos:[.91,.13,.12],author:'F. Lelli, S. S. McGaugh & J. M. Schombert',year:2016,title:'SPARC: Mass models for 175 disk galaxies',url:'https://doi.org/10.3847/0004-6256/152/6/157',intro:'The rotation curves and baryonic mass models underpin the empirical tests. The selection used here retains 149 galaxies; that is a cut of the larger catalog, not its full size.',data:'https://doi.org/10.5281/zenodo.16284118'},
-  {id:'rar',label:'Radial acceleration relation',group:3,pos:[.93,.78,-.15],author:'S. S. McGaugh, F. Lelli & J. M. Schombert',year:2016,title:'Radial acceleration relation in rotationally supported galaxies',url:'https://arxiv.org/abs/1609.05917',intro:'The empirical RAR is a comparison law for total acceleration across the rotation-curve papers. Different error summaries do not give the same model ranking.'},
-  {id:'bush',label:'Interfacial flows',group:3,pos:[.07,.48,.12],author:'J. W. M. Bush',title:'Interfacial flows',url:'https://thales.mit.edu/bush/wp-content/uploads/2024/02/Lec-6-Interfacial-Flows.pdf',intro:'The interface paper cites these lecture notes for the surface-tension energy that becomes quadratic in the small-slope approximation.'},
-  {id:'kuzmin',label:'Kuzmin disk',group:3,pos:[.08,.87,-.05],author:'J. Bovy',title:'Dynamics and astrophysics of galaxies — Kuzmin disk',url:'https://galaxiesbook.org/chapters/II-01.-Gravitation-in-Galactic-Disks_2-Simple-gravitational-potentials-for-flattened-mass-distributions.html',intro:'The ideal disk profile in Paper 03 has a positive smooth load and an exact enclosed-mass expression, giving the two-wire equilibrium potential.'},
-  {id:'capillary',label:'Capillary waves',group:3,pos:[.34,.92,.20],author:'R. Fitzpatrick',title:'Capillary waves at an interface',url:'https://farside.ph.utexas.edu/teaching/336L/Fluidhtml/node158.html',intro:'The interface paper cites these fluid-mechanics notes in its discussion of propagation and energy exchange around the static loaded surface.'},
-  {id:'bekenstein',label:'Bekenstein & Milgrom',group:3,pos:[.51,.90,-.28],author:'J. Bekenstein & M. Milgrom',year:1984,title:'Does the missing mass problem signal the breakdown of Newtonian gravity?',url:'https://adsabs.harvard.edu/pdf/1984ApJ...286....7B',intro:'Paper 04 places its nonlinear static field construction alongside the modified-gravity field-equation literature. This is a cited context, not an identification of the models.'},
-  {id:'zhao',label:'Zhao & Famaey',group:3,pos:[.77,.92,.10],author:'H. S. Zhao & B. Famaey',year:2006,title:'Refining the MOND interpolating function and TeVeS Lagrangian',url:'https://doi.org/10.1086/500805',intro:'Paper 04 cites this work while discussing the family of nonlinear response laws and how the field approaches its limiting behavior.'},
-  {id:'brada',label:'Brada & Milgrom',group:3,pos:[.52,.47,-.32],author:'R. Brada & M. Milgrom',year:1995,title:'Exact solutions and approximations of MOND fields of disk galaxies',url:'https://arxiv.org/abs/astro-ph/9407071',intro:'Papers 04 and 05 cite the ideal-disk field literature. The displaced-center property of the Kuzmin disk supports the exact solution and the later radial projection approximation.'}
+  {id:'atg',label:'Arithmetic tensor geometry',group:3,pos:[0.3019, -0.81, 0.2216],author:'OpenAI',year:2026,title:'Arithmetic tensor geometry',url:'https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf',intro:'Section 1.1 supplies the wire cost: length times log₂ of the index dimension, with additive costs for independent wires. The gravitational coupling is an additional hypothesis in this series.'},
+  {id:'btfr',label:'Baryonic Tully–Fisher',group:3,pos:[-0.6187, -0.63, 0.0549],author:'F. Lelli et al.',year:2019,title:'The baryonic Tully–Fisher relation for different velocity definitions',url:'https://arxiv.org/abs/1901.05966',intro:'The mass–velocity relation provides the empirical outer-scaling target used in Papers 01 and 04. The manuscript distinguishes a catalogued flat speed from an infinite-radius limit.'},
+  {id:'sparc',label:'SPARC',group:3,pos:[0.5067, -0.45, -0.5384],author:'F. Lelli, S. S. McGaugh & J. M. Schombert',year:2016,title:'SPARC: Mass models for 175 disk galaxies',url:'https://doi.org/10.3847/0004-6256/152/6/157',intro:'The rotation curves and baryonic mass models underpin the empirical tests. The selection used here retains 149 galaxies; that is a cut of the larger catalog, not its full size.',data:'https://doi.org/10.5281/zenodo.16284118'},
+  {id:'rar',label:'Radial acceleration relation',group:3,pos:[0.0034, -0.27, 0.8013],author:'S. S. McGaugh, F. Lelli & J. M. Schombert',year:2016,title:'Radial acceleration relation in rotationally supported galaxies',url:'https://arxiv.org/abs/1609.05917',intro:'The empirical RAR is a comparison law for total acceleration across the rotation-curve papers. Different error summaries do not give the same model ranking.'},
+  {id:'bush',label:'Interfacial flows',group:3,pos:[-0.5873, -0.09, -0.614],author:'J. W. M. Bush',title:'Interfacial flows',url:'https://thales.mit.edu/bush/wp-content/uploads/2024/02/Lec-6-Interfacial-Flows.pdf',intro:'The interface paper cites these lecture notes for the surface-tension energy that becomes quadratic in the small-slope approximation.'},
+  {id:'kuzmin',label:'Kuzmin disk',group:3,pos:[0.8626, 0.09, 0.0697],author:'J. Bovy',title:'Dynamics and astrophysics of galaxies — Kuzmin disk',url:'https://galaxiesbook.org/chapters/II-01.-Gravitation-in-Galactic-Disks_2-Simple-gravitational-potentials-for-flattened-mass-distributions.html',intro:'The ideal disk profile in Paper 03 has a positive smooth load and an exact enclosed-mass expression, giving the two-wire equilibrium potential.'},
+  {id:'capillary',label:'Capillary waves',group:3,pos:[-0.6566, 0.27, 0.4901],author:'R. Fitzpatrick',title:'Capillary waves at an interface',url:'https://farside.ph.utexas.edu/teaching/336L/Fluidhtml/node158.html',intro:'The interface paper cites these fluid-mechanics notes in its discussion of propagation and energy exchange around the static loaded surface.'},
+  {id:'bekenstein',label:'Bekenstein & Milgrom',group:3,pos:[0.1282, 0.45, -0.7169],author:'J. Bekenstein & M. Milgrom',year:1984,title:'Does the missing mass problem signal the breakdown of Newtonian gravity?',url:'https://adsabs.harvard.edu/pdf/1984ApJ...286....7B',intro:'Paper 04 places its nonlinear static field construction alongside the modified-gravity field-equation literature. This is a cited context, not an identification of the models.'},
+  {id:'zhao',label:'Zhao & Famaey',group:3,pos:[0.3356, 0.63, 0.5048],author:'H. S. Zhao & B. Famaey',year:2006,title:'Refining the MOND interpolating function and TeVeS Lagrangian',url:'https://doi.org/10.1086/500805',intro:'Paper 04 cites this work while discussing the family of nonlinear response laws and how the field approaches its limiting behavior.'},
+  {id:'brada',label:'Brada & Milgrom',group:3,pos:[-0.3666, 0.81, -0.0936],author:'R. Brada & M. Milgrom',year:1995,title:'Exact solutions and approximations of MOND fields of disk galaxies',url:'https://arxiv.org/abs/astro-ph/9407071',intro:'Papers 04 and 05 cite the ideal-disk field literature. The displaced-center property of the Kuzmin disk supports the exact solution and the later radial projection approximation.'}
 ].map(n=>({...n,citations:[]}));
 const bridges = {
   '12':'Paper 02 changes a geometric freedom left by Paper 01. The moving-wire offset follows the observed light distribution while the fixed wire preserves the outer cancellation. The principal improvement is in signed transition bias.',

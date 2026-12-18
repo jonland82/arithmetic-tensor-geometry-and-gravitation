@@ -4,7 +4,8 @@ function researchMap(nodes, select, preview, compare) {
   const ctx = canvas.getContext('2d'), markers = document.querySelector('#markers');
   const orbit = document.querySelector('#orbit'), tip = document.querySelector('#hint');
   const defaultZoom = 0.765;
-  let yaw=0, pitch=0, zoom=defaultZoom, panX=0, panY=0, w=0, h=0, unit, frame, lastTime;
+  const defaultYaw=-.35, defaultPitch=.20;
+  let yaw=defaultYaw, pitch=defaultPitch, zoom=defaultZoom, panX=0, panY=0, w=0, h=0, unit, frame, lastTime;
   let selection, visible=[], lines=[], hovered, hoveredLine, spin=false, moved=false, pinched=false;
   const fingers = new Map();
   const clamp = (n,a,b)=>Math.min(b,Math.max(a,n));
@@ -63,7 +64,8 @@ function researchMap(nodes, select, preview, compare) {
     w=scene.clientWidth;h=scene.clientHeight;if(!w||!h)return;
     const dpr=Math.min(2,window.devicePixelRatio||1);
     canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-    unit=Math.min(w,h*1.25);
+    // Use one scale for all three axes so wide windows cannot flatten the cloud.
+    unit=Math.min(w*.76,h*.64);
     measure();
     invalidate();
   }
@@ -76,10 +78,7 @@ function researchMap(nodes, select, preview, compare) {
   }
   function point(n){
     const [x,y,z]=n.pos;
-    const depth=z*.72, correct=1-depth/2.35;
-    const width=Math.max(w-96,w*.86);
-    const height=Math.max(h-110,h*.70);
-    const p=project((x-.5)*width/unit*correct,(y-.5)*height/unit*correct,depth);
+    const p=project(x,y,z);
     const size=clamp(w*.024,14,24);
     p.r=n.file?size*clamp(p.scale,.76,1.6)*(n===selection?1.46:1):5*clamp(p.scale,.8,1.45);
     return p;
@@ -95,22 +94,24 @@ function researchMap(nodes, select, preview, compare) {
   function background(){
     ctx.clearRect(0,0,w,h);
     ctx.globalAlpha=1;
-    // Inclined reference plane with three elliptical distance rings and tick marks.
-    const plane=(t,r)=>project(r*Math.cos(t),r*(.45*Math.sin(t)-.18*Math.cos(t)),r*.85*Math.sin(t));
-    for(const r of [.30,.48,.65]){
+    // Faint latitude and meridian curves frame a volume rather than a disk.
+    const shell=(latitude,longitude)=>project(
+      .94*Math.cos(latitude)*Math.cos(longitude),
+      .97*Math.sin(latitude),
+      .91*Math.cos(latitude)*Math.sin(longitude));
+    for(const latitude of [-.60,0,.60]){
       ctx.beginPath();
       for(let i=0;i<=240;i++){
-        const p=plane(i*TAU/240,r);ctx.lineTo(p.x,p.y);
+        const p=shell(latitude,i*TAU/240);ctx.lineTo(p.x,p.y);
       }
-      ctx.lineWidth=.7;ctx.strokeStyle='#7492b129';ctx.stroke();
-      if(r===.48){
-        ctx.beginPath();
-        for(let i=0;i<180;i++){
-          const t=i*TAU/180, p=plane(t,r), q=plane(t,r+(i%5?.005:.012));
-          ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);
-        }
-        ctx.strokeStyle='#7799bf40';ctx.stroke();
+      ctx.lineWidth=.7;ctx.strokeStyle='#7492b122';ctx.stroke();
+    }
+    for(const longitude of [0,Math.PI/3,2*Math.PI/3]){
+      ctx.beginPath();
+      for(let i=0;i<=240;i++){
+        const p=shell(i*TAU/240,longitude);ctx.lineTo(p.x,p.y);
       }
+      ctx.strokeStyle='#7492b11c';ctx.stroke();
     }
   }
   function edge(line){
@@ -125,7 +126,7 @@ function researchMap(nodes, select, preview, compare) {
     ctx.save();
     ctx.strokeStyle=grad;
     ctx.lineWidth=cite?(active?1.4:1):.7+weight**3*2.5;
-    ctx.globalAlpha=active?.94: hovered?.18: cite?.43:.55;
+    ctx.globalAlpha=(active?.94: hovered?.18: cite?.43:.55)*clamp(1+(p.z+q.z)*.18,.55,1);
     if(cite)ctx.setLineDash([3,5]);
     if(active){ctx.shadowBlur=7;ctx.shadowColor=groups[hit.group][1];}
     const path=line.path=new Path2D();
@@ -141,6 +142,7 @@ function researchMap(nodes, select, preview, compare) {
   function drawNode(n){
     const {x,y,r}=n.p, color=groups[n.group][1], active=n===selection, over=hovered===n;
     ctx.save();ctx.translate(x,y);
+    ctx.globalAlpha=active||over?1:clamp(.82+n.p.z*.28,.5,1);
     if(n.file){
       halo(0,0,r*3,color,active?'35':'18');
       ctx.shadowColor=color;ctx.shadowBlur=r*.25;
@@ -234,7 +236,7 @@ function researchMap(nodes, select, preview, compare) {
     const old=zoom;zoom=clamp(zoom*factor,.52,3.1);
     panX*=zoom/old;panY*=zoom/old;invalidate();
   }
-  function reset(){auto(false);zoom=defaultZoom;yaw=pitch=panX=panY=0;invalidate()}
+  function reset(){auto(false);zoom=defaultZoom;yaw=defaultYaw;pitch=defaultPitch;panX=panY=0;invalidate()}
   function locate(n){
     if(!w||!h){reset();return}
     const p=point(n);
