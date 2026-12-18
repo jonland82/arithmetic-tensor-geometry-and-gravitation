@@ -1,0 +1,61 @@
+{
+  "method": "Cosine similarity of sublinear TF-IDF vectors from local manuscript prose. Smoothed IDF: 1 + ln((N+1)/(df+1)). English stopwords and LaTeX commands removed; math, drawings, tables, centered blocks, and bibliography excluded. No stemming.",
+  "order": [
+    "geometric-rotation",
+    "size-and-rotation",
+    "interface-and-wires",
+    "nonlinear-field",
+    "disk-response"
+  ],
+  "source_sha256": {
+    "geometric-rotation.tex": "cecae5750018d8443e0d82360ce8a51b46b8142b8d5436e26ba5f8b2a6db9ed3",
+    "size-and-rotation.tex": "782625685dd99e40015fd28ede32b85c93e94896180fc6bc06130fe6ad34edc1",
+    "interface-and-wires.tex": "705e6140aefa014379a703a2af05bf5931ecf639fe43036e44382fd928719347",
+    "nonlinear-field.tex": "820e113c2afef8320c7c3b32f584a4620d967560dab289eac005227b5c8b306d",
+    "disk-response.tex": "98079274765f0d76e38d973e885f6175302347fb81f88decaf36bf921927df99"
+  },
+  "token_counts": [
+    567,
+    829,
+    880,
+    967,
+    510
+  ],
+  "scores": [
+    [
+      1.0,
+      0.4261,
+      0.2804,
+      0.3229,
+      0.3105
+    ],
+    [
+      0.4261,
+      1.0,
+      0.3005,
+      0.3279,
+      0.4047
+    ],
+    [
+      0.2804,
+      0.3005,
+      1.0,
+      0.365,
+      0.2418
+    ],
+    [
+      0.3229,
+      0.3279,
+      0.365,
+      1.0,
+      0.3402
+    ],
+    [
+      0.3105,
+      0.4047,
+      0.2418,
+      0.3402,
+      1.0
+    ]
+  ]
+}
